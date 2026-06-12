@@ -153,3 +153,24 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Recharts Brush theming */
+.recharts-brush .recharts-brush-slide {
+  fill: hsl(var(--primary) / 0.1);
+  fill-opacity: 1;
+}
+
+.recharts-brush .recharts-brush-traveller rect {
+  fill: hsl(var(--primary));
+  rx: 3;
+  ry: 3;
+}
+
+.recharts-brush .recharts-brush-traveller line {
+  stroke: hsl(var(--primary-foreground));
+}
+
+.recharts-brush-texts text {
+  fill: hsl(var(--muted-foreground));
+  font-size: 9px;
+}

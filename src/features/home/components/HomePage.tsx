@@ -23,7 +23,7 @@ export function HomePage() {
     <div className="flex flex-col">
       <HeroSection />
 
-      <section className="mx-auto w-full max-w-5xl px-6 py-16 lg:py-20">
+      <section className="mx-auto w-full max-w-5xl px-6 py-10 lg:py-12">
         <div className="mb-8">
           <h2 className="text-2xl font-bold tracking-tight">
             {t('home.toolsSection.title')}

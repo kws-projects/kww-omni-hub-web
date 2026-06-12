@@ -6,14 +6,27 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { formatShortcut } from '@/lib/hotkeys'
 import { cn } from '@/lib/utils'
-import { Home, Map, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
+import {
+  Home,
+  Map,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  X,
+} from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 
 const navigation = [
   { key: 'nav.home', href: '/', icon: Home, shortcut: ['meta', '1'] },
-  { key: 'nav.gpxEditor', href: '/gpx-editor', icon: Map, shortcut: ['meta', '2'] },
+  {
+    key: 'nav.gpxEditor',
+    href: '/gpx-editor',
+    icon: Map,
+    shortcut: ['meta', '2'],
+  },
 ]
 
 export function RootLayout() {
@@ -43,11 +56,9 @@ function RootLayoutInner() {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex flex-col border-r border-sidebar-border bg-sidebar-background transition-all duration-200 lg:static',
+          'fixed inset-y-0 left-0 z-40 flex flex-col border-r border-sidebar-border bg-sidebar-background transition-all duration-200 lg:sticky lg:top-0 lg:h-screen',
           sidebarCollapsed ? 'w-16' : 'w-64',
-          mobileOpen
-            ? 'translate-x-0'
-            : '-translate-x-full lg:translate-x-0'
+          mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
         <div
