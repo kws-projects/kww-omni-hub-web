@@ -1,0 +1,9 @@
+name: kww-omni-hub
+
+services:
+  omni-hub-app:
+    container_name: omni-hub-app
+    image: ${OMNI_HUB_IMAGE}:${VERSION}
+    ports:
+      - ${OMNI_HUB_PORT_BINDING}
+    restart: always

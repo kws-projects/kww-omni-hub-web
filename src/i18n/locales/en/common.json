@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "KWW Omni Hub",
+    "description": "A collection of useful tools for daily life"
+  },
+  "nav": {
+    "home": "Home",
+    "gpxEditor": "GPX Editor",
+    "tools": "Tools",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Welcome to Omni Hub",
+    "subtitle": "Your personal toolkit for everyday tasks",
+    "getStarted": "Get Started",
+    "features": {
+      "gpxEditor": {
+        "title": "GPX / FIT Editor",
+        "description": "Edit, visualize, and convert GPS track files including GPX and FIT formats"
+      }
+    }
+  },
+  "gpxEditor": {
+    "title": "GPX / FIT Editor",
+    "description": "Upload and edit your GPS track files",
+    "upload": "Upload File",
+    "supportedFormats": "Supported formats: GPX, FIT",
+    "dropzone": "Drop your file here or click to browse"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "language": "Language",
+    "theme": "Theme",
+    "lightMode": "Light",
+    "darkMode": "Dark",
+    "systemMode": "System"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "goHome": "Go Home"
+  }
+}

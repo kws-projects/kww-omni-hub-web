@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files (local overrides contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Keep .env.example and .env.deploy committed
+!.env.example
+!.env.deploy
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+
+# Cache
+*.tsbuildinfo
+.tmp/
+
+# Yarn
+yarn-error.log
