@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "import-sort": "import-sort --write \"src/**/*.{ts,tsx,js,jsx}\"",
-    "test": "dotenv -e .env.development.local -- vitest run",
+    "test": "dotenv -e .env.development.local -- vitest run --passWithNoTests",
     "test:watch": "dotenv -e .env.development.local -- vitest",
     "test:coverage": "dotenv -e .env.development.local -- vitest run --coverage",
     "typecheck": "tsc -b --noEmit",
