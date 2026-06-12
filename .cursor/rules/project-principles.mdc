@@ -1,0 +1,41 @@
+---
+description: Core project principles and conventions for kww-omni-hub. AI agents MUST follow these and update this file when the user provides new principles.
+alwaysApply: true
+---
+
+# KWW Omni Hub - Project Principles
+
+When the user provides new principles or conventions, append them to the appropriate section below.
+
+## Architecture
+
+- Feature-based project structure: each feature lives in `src/features/<name>/`
+- Use lazy routes (`React.lazy` + `Suspense`) for all feature pages to enable code-splitting
+- All UI text MUST use `react-i18next` `t('key')` — no hardcoded strings in components
+
+## Component Organization
+
+- **Never modify** files in `src/components/shadcn/` — these are pristine vendor originals
+- Project-facing wrappers and shared components go in `src/components/ui/`
+- If a component is only used within a single feature, keep it in `src/features/<feature>/components/`
+- Create new components freely when shadcn does not provide what's needed
+
+## Code Quality
+
+- Always use best practices; avoid hacky methods
+- Use `dotenv-cli` for environment variable loading (no hardcoded env values)
+- Separate type imports (`import type { X }`) to satisfy `verbatimModuleSyntax`
+
+## Styling
+
+- Tailwind CSS v4 with OKLCH CSS custom properties (no `tailwind.config` file)
+- shadcn/ui "new-york" style as the design system base
+- Use `cn()` from `src/lib/utils.ts` for conditional class merging
+
+## Hotkeys & Command Palette
+
+- Every new feature page MUST have a command entry in `src/config/hotkeys.ts`
+- Use sequential `meta+<number>` shortcuts for navigation (meta+1 = Home, meta+2 = GPX Editor, etc.)
+- All sidebar nav items and action buttons MUST have tooltips showing their keyboard shortcuts
+- Function-based commands must register handlers via `useHotkeys().registerHandler()`
+- See `.cursor/skills-cursor/hotkeys/SKILL.md` for full implementation guide

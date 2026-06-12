@@ -10,9 +10,17 @@
     "settings": "Settings"
   },
   "home": {
-    "title": "Welcome to Omni Hub",
-    "subtitle": "Your personal toolkit for everyday tasks",
-    "getStarted": "Get Started",
+    "hero": {
+      "badge": "Open Source Toolkit",
+      "titleLine1": "Your Personal",
+      "titleLine2": "Productivity Hub",
+      "description": "A curated suite of web-based tools designed to simplify your daily workflows. Fast, private, and always accessible.",
+      "cta": "Explore Tools"
+    },
+    "toolsSection": {
+      "title": "Available Tools",
+      "description": "Pick a tool to get started"
+    },
     "features": {
       "gpxEditor": {
         "title": "GPX / FIT Editor",
@@ -27,6 +35,19 @@
     "supportedFormats": "Supported formats: GPX, FIT",
     "dropzone": "Drop your file here or click to browse"
   },
+  "commands": {
+    "openCommandPalette": "Command Palette",
+    "toggleSidebar": "Toggle Sidebar",
+    "toggleTheme": "Toggle Theme",
+    "groups": {
+      "navigation": "Navigation",
+      "app": "Application"
+    }
+  },
+  "commandPalette": {
+    "placeholder": "Type a command or search...",
+    "noResults": "No results found."
+  },
   "common": {
     "loading": "Loading...",
     "error": "Something went wrong",
@@ -37,6 +58,7 @@
     "delete": "Delete",
     "edit": "Edit",
     "close": "Close",
+    "openMenu": "Open menu",
     "language": "Language",
     "theme": "Theme",
     "lightMode": "Light",

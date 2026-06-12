@@ -1,32 +1,60 @@
+import { supportedLanguages } from '@/i18n/config'
 import { cn } from '@/lib/utils'
-import { Languages } from 'lucide-react'
+import * as SelectPrimitive from '@radix-ui/react-select'
+import { Check, ChevronDown, Languages } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-
-const languages = [{ code: 'en', label: 'English' }]
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { i18n, t } = useTranslation()
 
+  const currentLang = supportedLanguages.find(l => l.code === i18n.language)
+
   return (
-    <div className={cn('relative', className)}>
-      <label htmlFor="language-select" className="sr-only">
-        {t('common.language')}
-      </label>
-      <div className="relative">
-        <Languages className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <select
-          id="language-select"
-          value={i18n.language}
-          onChange={e => i18n.changeLanguage(e.target.value)}
-          className="h-9 w-full appearance-none rounded-md border border-input bg-background py-1 pl-9 pr-8 text-sm shadow-sm transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring"
+    <SelectPrimitive.Root
+      value={i18n.language}
+      onValueChange={value => i18n.changeLanguage(value)}
+    >
+      <SelectPrimitive.Trigger
+        className={cn(
+          'inline-flex h-9 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm shadow-sm transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring',
+          className
+        )}
+        aria-label={t('common.language')}
+      >
+        <Languages className="size-4 shrink-0 text-muted-foreground" />
+        <SelectPrimitive.Value>
+          {currentLang?.label}
+        </SelectPrimitive.Value>
+        <SelectPrimitive.Icon>
+          <ChevronDown className="size-3.5 text-muted-foreground" />
+        </SelectPrimitive.Icon>
+      </SelectPrimitive.Trigger>
+
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content
+          position="popper"
+          side="top"
+          sideOffset={4}
+          className="z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 shadow-md animate-in fade-in-0 zoom-in-95"
         >
-          {languages.map(lang => (
-            <option key={lang.code} value={lang.code}>
-              {lang.label}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
+          <SelectPrimitive.Viewport>
+            {supportedLanguages.map(lang => (
+              <SelectPrimitive.Item
+                key={lang.code}
+                value={lang.code}
+                className="relative flex cursor-pointer items-center rounded-sm py-1.5 pl-8 pr-3 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+              >
+                <SelectPrimitive.ItemIndicator className="absolute left-2 inline-flex items-center">
+                  <Check className="size-3.5" />
+                </SelectPrimitive.ItemIndicator>
+                <SelectPrimitive.ItemText>
+                  {lang.label}
+                </SelectPrimitive.ItemText>
+              </SelectPrimitive.Item>
+            ))}
+          </SelectPrimitive.Viewport>
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    </SelectPrimitive.Root>
   )
 }

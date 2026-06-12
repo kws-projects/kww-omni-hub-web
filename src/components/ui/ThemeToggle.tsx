@@ -1,15 +1,21 @@
 import { useTheme } from '@/app/providers/ThemeContext'
 import { cn } from '@/lib/utils'
 import { Moon, Sun } from 'lucide-react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { useHotkeys } from './HotkeyProvider'
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
   const { t } = useTranslation()
+  const { registerHandler } = useHotkeys()
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
-  }
+  }, [resolvedTheme, setTheme])
+
+  registerHandler('toggleTheme', toggleTheme)
 
   return (
     <button

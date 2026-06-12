@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "KWW Omni Hub",
+    "description": "一系列實用的日常生活工具"
+  },
+  "nav": {
+    "home": "首頁",
+    "gpxEditor": "GPX 編輯器",
+    "tools": "工具",
+    "settings": "設定"
+  },
+  "home": {
+    "hero": {
+      "badge": "開源工具集",
+      "titleLine1": "你的個人",
+      "titleLine2": "生產力中心",
+      "description": "一套精心設計的網頁工具，旨在簡化你的日常工作流程。快速、私密，隨時可用。",
+      "cta": "探索工具"
+    },
+    "toolsSection": {
+      "title": "可用工具",
+      "description": "選擇一個工具開始使用"
+    },
+    "features": {
+      "gpxEditor": {
+        "title": "GPX / FIT 編輯器",
+        "description": "編輯、視覺化及轉換 GPS 軌跡檔案，支援 GPX 和 FIT 格式"
+      }
+    }
+  },
+  "gpxEditor": {
+    "title": "GPX / FIT 編輯器",
+    "description": "上傳並編輯你的 GPS 軌跡檔案",
+    "upload": "上傳檔案",
+    "supportedFormats": "支援格式：GPX、FIT",
+    "dropzone": "將檔案拖曳至此或點擊瀏覽"
+  },
+  "commands": {
+    "openCommandPalette": "命令面板",
+    "toggleSidebar": "切換側邊欄",
+    "toggleTheme": "切換主題",
+    "groups": {
+      "navigation": "導覽",
+      "app": "應用程式"
+    }
+  },
+  "commandPalette": {
+    "placeholder": "輸入命令或搜尋...",
+    "noResults": "找不到結果。"
+  },
+  "common": {
+    "loading": "載入中...",
+    "error": "發生錯誤",
+    "retry": "重試",
+    "back": "返回",
+    "save": "儲存",
+    "cancel": "取消",
+    "delete": "刪除",
+    "edit": "編輯",
+    "close": "關閉",
+    "openMenu": "開啟選單",
+    "language": "語言",
+    "theme": "主題",
+    "lightMode": "淺色",
+    "darkMode": "深色",
+    "systemMode": "系統"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "description": "你正在尋找的頁面不存在或已被移動。",
+    "goHome": "回到首頁"
+  }
+}
