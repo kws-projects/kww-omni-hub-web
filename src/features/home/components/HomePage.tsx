@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Map } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -15,6 +16,7 @@ const tools = [
 ]
 
 export function HomePage() {
+  useDocumentTitle()
   const { t } = useTranslation()
 
   return (

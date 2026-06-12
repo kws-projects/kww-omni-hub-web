@@ -1,7 +1,9 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 export default function NotFoundPage() {
+  useDocumentTitle('notFound.title')
   const { t } = useTranslation()
 
   return (

@@ -1,7 +1,9 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Map, Upload } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 export default function GpxEditorPage() {
+  useDocumentTitle('gpxEditor.title')
   const { t } = useTranslation()
 
   return (
