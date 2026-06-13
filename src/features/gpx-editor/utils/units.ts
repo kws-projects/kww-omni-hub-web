@@ -49,7 +49,3 @@ export function convertTemperature(
   }
   return { value: celsius, unit: '°C' }
 }
-
-export function formatValue(value: number, decimals = 1): string {
-  return value.toFixed(decimals)
-}

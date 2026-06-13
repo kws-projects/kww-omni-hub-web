@@ -51,8 +51,7 @@
       },
       "timeline": {
         "title": "Timeline",
-        "placeholder": "Timeline will display track segments",
-        "closeGap": "Close gap (shift timestamps)"
+        "placeholder": "Timeline will display track segments"
       },
       "properties": {
         "title": "Properties",

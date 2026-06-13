@@ -51,8 +51,7 @@
       },
       "timeline": {
         "title": "タイムライン",
-        "placeholder": "トラックセグメントが表示されます",
-        "closeGap": "ギャップを閉じる（タイムスタンプをシフト）"
+        "placeholder": "トラックセグメントが表示されます"
       },
       "properties": {
         "title": "プロパティ",

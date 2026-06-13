@@ -51,8 +51,7 @@
       },
       "timeline": {
         "title": "時間軸",
-        "placeholder": "時間軸將顯示軌跡段落",
-        "closeGap": "關閉間隔（位移時間戳記）"
+        "placeholder": "時間軸將顯示軌跡段落"
       },
       "properties": {
         "title": "屬性",

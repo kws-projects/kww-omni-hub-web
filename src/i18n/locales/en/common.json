@@ -5,9 +5,7 @@
   },
   "nav": {
     "home": "Home",
-    "gpxEditor": "GPX / FIT Editor",
-    "tools": "Tools",
-    "settings": "Settings"
+    "gpxEditor": "GPX / FIT Editor"
   },
   "common": {
     "loading": "Loading...",
