@@ -1,16 +1,41 @@
 import { readFileSync } from 'node:fs'
 
+import { sentryVitePlugin } from '@sentry/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import tsconfigPaths from 'vite-tsconfig-paths'
 import { defineConfig } from 'vitest/config'
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'))
+const release = `kww-omni-hub@${pkg.version}`
+
+const useSentrySourceMaps =
+  process.env.SENTRY_AUTH_TOKEN &&
+  process.env.SENTRY_ORG &&
+  process.env.SENTRY_PROJECT
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), tsconfigPaths()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    tsconfigPaths(),
+    ...(useSentrySourceMaps
+      ? [
+          sentryVitePlugin({
+            org: process.env.SENTRY_ORG!,
+            project: process.env.SENTRY_PROJECT!,
+            authToken: process.env.SENTRY_AUTH_TOKEN!,
+            release: { name: release },
+          }),
+        ]
+      : []),
+  ],
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(pkg.version),
+    'import.meta.env.VITE_SENTRY_RELEASE': JSON.stringify(release),
+  },
+  build: {
+    sourcemap: useSentrySourceMaps ? 'hidden' : false,
   },
   server: {
     port: 3030,

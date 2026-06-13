@@ -1,3 +1,4 @@
+import { monitoring } from '@/lib/monitoring'
 import { Component } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 
@@ -24,7 +25,10 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('ErrorBoundary caught:', error, errorInfo)
+    monitoring.captureException(error, {
+      extras: { componentStack: errorInfo.componentStack },
+      tags: { boundary: 'ErrorBoundary' },
+    })
   }
 
   render() {

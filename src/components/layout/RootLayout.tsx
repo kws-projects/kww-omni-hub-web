@@ -5,6 +5,7 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { navigation } from '@/config/navigation'
+import { usePageTracking } from '@/hooks/usePageTracking'
 import { formatShortcut } from '@/lib/hotkeys'
 import { cn } from '@/lib/utils'
 import { Menu, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
@@ -26,6 +27,7 @@ function RootLayoutInner() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { sidebarCollapsed, setSidebarCollapsed, setCommandPaletteOpen } =
     useHotkeys()
+  usePageTracking()
 
   return (
     <div className="flex h-screen">
