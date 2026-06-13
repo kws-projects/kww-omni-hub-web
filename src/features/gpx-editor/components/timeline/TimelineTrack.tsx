@@ -8,6 +8,7 @@ import type { Selection, TimeRange } from '../../types/editor'
 
 interface TimelineTrackProps {
   track: Track
+  activityName?: string
   activityId?: string
   timeRange: TimeRange
   selection: Selection | null
@@ -18,6 +19,7 @@ interface TimelineTrackProps {
 
 export function TimelineTrack({
   track,
+  activityName,
   timeRange,
   selection,
   isActive,
@@ -36,11 +38,15 @@ export function TimelineTrack({
       const left = ((segStart - timeRange.start) / duration) * 100
       const width = ((segEnd - segStart) / duration) * 100
 
+      const segDuration = segEnd - segStart
+      const durationLabel = formatShortDuration(segDuration)
+
       return {
         id: seg.id,
         left: Math.max(0, left),
         width: Math.min(100 - left, width),
         pointCount: seg.points.length,
+        durationLabel,
       }
     })
   }, [track, timeRange])
@@ -77,6 +83,8 @@ export function TimelineTrack({
     }
   }, [selection, track.id, timeRange])
 
+  const displayName = activityName || track.name
+
   return (
     <div
       className={cn(
@@ -86,8 +94,11 @@ export function TimelineTrack({
           : 'border-border bg-muted/30 hover:bg-muted/50'
       )}
     >
-      <span className="mr-2 w-20 truncate text-[10px] font-medium text-muted-foreground">
-        {track.name}
+      <span
+        className="mr-2 w-24 truncate text-[10px] font-medium text-muted-foreground"
+        title={displayName}
+      >
+        {displayName}
       </span>
 
       <div className="relative flex-1 h-6 rounded bg-background/50">
@@ -95,7 +106,7 @@ export function TimelineTrack({
           <button
             key={seg.id}
             className={cn(
-              'absolute top-0.5 h-5 rounded-sm transition-colors cursor-pointer',
+              'absolute top-0.5 h-5 rounded-sm transition-colors cursor-pointer flex items-center justify-center overflow-hidden',
               isActive
                 ? 'bg-indigo-500/30 hover:bg-indigo-500/50'
                 : 'bg-muted-foreground/20 hover:bg-muted-foreground/30'
@@ -115,8 +126,14 @@ export function TimelineTrack({
                 seg.id
               )
             }}
-            title={`${seg.pointCount} points`}
-          />
+            title={`${seg.pointCount} pts · ${seg.durationLabel}`}
+          >
+            {seg.width > 8 && (
+              <span className="text-[8px] text-foreground/60 truncate px-1">
+                {seg.durationLabel}
+              </span>
+            )}
+          </button>
         ))}
 
         {gaps.map(gap => (
@@ -148,4 +165,15 @@ export function TimelineTrack({
       </div>
     </div>
   )
+}
+
+function formatShortDuration(ms: number): string {
+  const totalSeconds = Math.floor(ms / 1000)
+  const hours = Math.floor(totalSeconds / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+
+  if (hours > 0) return `${hours}h${minutes.toString().padStart(2, '0')}m`
+  if (minutes > 0) return `${minutes}m${seconds.toString().padStart(2, '0')}s`
+  return `${seconds}s`
 }

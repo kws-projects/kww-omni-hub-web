@@ -48,11 +48,16 @@
       "split": "分割",
       "splitDesc": "在選取位置切割段落",
       "merge": "合併",
-      "mergeDesc": "將選取的檔案合併為一個",
-      "pan": "平移",
-      "panDesc": "拖曳以捲動圖表視圖",
-      "zoom": "縮放",
-      "zoomDesc": "放大圖表區域"
+      "mergeDesc": "將選取的檔案合併為一個"
+    },
+    "toolHint": {
+      "select": "在圖表上拖曳以選取範圍",
+      "selectReady": "已選取範圍 — 在屬性面板檢視詳情",
+      "trim": "在圖表上拖曳選取，再點 ✂ 刪除",
+      "trimReady": "點 ✂ 或按 Delete 刪除選取資料",
+      "split": "在圖表上拖曳選取，再點 ⊞ 分割",
+      "splitReady": "點 ⊞ 在選取起點分割段落",
+      "merge": "匯入多個檔案後，從檔案列表合併"
     },
     "fileList": {
       "title": "檔案",

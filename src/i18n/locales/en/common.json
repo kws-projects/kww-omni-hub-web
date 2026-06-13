@@ -48,11 +48,16 @@
       "split": "Split",
       "splitDesc": "Cut segment at selection point",
       "merge": "Merge",
-      "mergeDesc": "Combine selected files into one",
-      "pan": "Pan",
-      "panDesc": "Drag to scroll the chart view",
-      "zoom": "Zoom",
-      "zoomDesc": "Zoom into chart area"
+      "mergeDesc": "Combine selected files into one"
+    },
+    "toolHint": {
+      "select": "Drag on chart to select a range",
+      "selectReady": "Selection active — view details in Properties",
+      "trim": "Drag on chart to select, then click ✂ again to delete",
+      "trimReady": "Click ✂ or press Delete to remove selected data",
+      "split": "Drag on chart to select, then click ⊞ again to split",
+      "splitReady": "Click ⊞ to split the segment at selection start",
+      "merge": "Import multiple files, then merge from file list"
     },
     "fileList": {
       "title": "Files",

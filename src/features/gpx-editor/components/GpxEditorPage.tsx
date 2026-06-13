@@ -22,8 +22,6 @@ const TOOL_KEY_MAP: Record<string, EditorTool> = {
   t: 'trim',
   s: 'split',
   m: 'merge',
-  h: 'pan',
-  z: 'zoom',
 }
 
 export default function GpxEditorPage() {

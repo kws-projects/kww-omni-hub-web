@@ -66,6 +66,7 @@ export function TimelinePanel() {
             <TimelineTrack
               key={`${activity.id}-${track.id}`}
               track={track}
+              activityName={activity.name}
               activityId={activity.id}
               timeRange={globalTimeRange}
               selection={selection}

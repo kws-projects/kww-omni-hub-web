@@ -2,7 +2,6 @@ import { Tooltip } from '@/components/ui/Tooltip'
 import { cn } from '@/lib/utils'
 import {
   Download,
-  Hand,
   Merge,
   MousePointer2,
   Redo2,
@@ -10,7 +9,6 @@ import {
   SplitSquareHorizontal,
   Undo2,
   Upload,
-  ZoomIn,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -46,18 +44,6 @@ const tools: {
     labelKey: 'gpxEditor.tools.merge',
     descKey: 'gpxEditor.tools.mergeDesc',
   },
-  {
-    id: 'pan',
-    icon: Hand,
-    labelKey: 'gpxEditor.tools.pan',
-    descKey: 'gpxEditor.tools.panDesc',
-  },
-  {
-    id: 'zoom',
-    icon: ZoomIn,
-    labelKey: 'gpxEditor.tools.zoom',
-    descKey: 'gpxEditor.tools.zoomDesc',
-  },
 ]
 
 const TOOL_SHORTCUTS: Record<EditorTool, string> = {
@@ -65,8 +51,6 @@ const TOOL_SHORTCUTS: Record<EditorTool, string> = {
   trim: 'T',
   split: 'S',
   merge: 'M',
-  pan: 'H',
-  zoom: 'Z',
 }
 
 interface EditorToolbarProps {
@@ -197,6 +181,12 @@ export function EditorToolbar({
           </Tooltip>
         )
       })}
+
+      <div className="mx-2 h-5 w-px bg-border" />
+
+      <span className="text-[10px] text-muted-foreground">
+        {t(`gpxEditor.toolHint.${activeTool}${hasSelection ? 'Ready' : ''}`)}
+      </span>
     </div>
   )
 }

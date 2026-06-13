@@ -65,6 +65,7 @@ interface FitRecord {
   temperature?: number
   distance?: number
   developerFields?: Record<string, number | string | undefined>
+  [key: string]: unknown
 }
 
 function recordsToPoints(records: FitRecord[]): TrackPoint[] {
@@ -100,6 +101,32 @@ function recordsToPoints(records: FitRecord[]): TrackPoint[] {
         if (typeof value === 'number' && isFinite(value)) {
           point[key] = value
         }
+      }
+    }
+
+    const KNOWN_FIT_KEYS = new Set([
+      'timestamp',
+      'positionLat',
+      'positionLong',
+      'altitude',
+      'enhancedAltitude',
+      'heartRate',
+      'power',
+      'cadence',
+      'speed',
+      'enhancedSpeed',
+      'temperature',
+      'distance',
+      'developerFields',
+      'compressed_speed_distance',
+    ])
+    for (const [key, value] of Object.entries(record)) {
+      if (
+        !KNOWN_FIT_KEYS.has(key) &&
+        typeof value === 'number' &&
+        isFinite(value)
+      ) {
+        point[key] = value
       }
     }
 

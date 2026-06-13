@@ -1,4 +1,4 @@
-export type EditorTool = 'select' | 'trim' | 'split' | 'merge' | 'pan' | 'zoom'
+export type EditorTool = 'select' | 'trim' | 'split' | 'merge'
 
 export type UnitSystem = 'metric' | 'imperial'
 

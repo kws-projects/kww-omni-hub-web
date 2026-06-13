@@ -110,7 +110,7 @@ export function ChartPanel() {
     setSelection,
   } = useEditorStore()
   const [series, setSeries] = useState<SeriesConfig[]>(DEFAULT_SERIES)
-  const [smoothing, setSmoothing] = useState(1)
+  const [smoothing, setSmoothing] = useState(25)
   const prevActiveFileId = useRef<string | null>(null)
 
   const activeActivity = activeFileId ? activities.get(activeFileId) : undefined
@@ -139,7 +139,7 @@ export function ChartPanel() {
       key: field,
       labelKey: `dynamic:${field}`,
       color: DYNAMIC_COLORS[idx % DYNAMIC_COLORS.length],
-      enabled: false,
+      enabled: true,
     }))
 
     setSeries([...DEFAULT_SERIES, ...dynamicSeries])
@@ -151,7 +151,8 @@ export function ChartPanel() {
     )
   }
 
-  const isSelectable = activeTool === 'select' || activeTool === 'trim'
+  const isSelectable =
+    activeTool === 'select' || activeTool === 'trim' || activeTool === 'split'
 
   const chartSelection: TimeRange | null = selection ? selection.range : null
 
@@ -207,8 +208,7 @@ export function ChartPanel() {
   }
 
   const availableSeries = series.filter(s => {
-    if (KNOWN_FIELDS.has(s.key) || s.key === 'ele') return true
-    return points.some(p => p[s.key] !== undefined)
+    return points.some(p => p[s.key] !== undefined && p[s.key] !== 0)
   })
 
   return (
