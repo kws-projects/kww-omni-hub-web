@@ -3,6 +3,10 @@ description: Rules about code comments, preventing breaking changes, and verifyi
 alwaysApply: true
 ---
 
+# Git Workflow
+
+Do NOT commit or push unless the user explicitly tells you to.
+
 # Code Integrity & Change Safety
 
 ## Important Comments
