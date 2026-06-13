@@ -54,27 +54,28 @@ export function HotkeyProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(SIDEBAR_STORAGE_KEY, String(collapsed))
   }, [])
 
-  const registerHandler = useCallback(
-    (fn: string, handler: ActionHandler) => {
-      handlersRef.current.set(fn, handler)
-      return () => {
-        handlersRef.current.delete(fn)
-      }
-    },
-    []
-  )
+  const registerHandler = useCallback((fn: string, handler: ActionHandler) => {
+    handlersRef.current.set(fn, handler)
+    return () => {
+      handlersRef.current.delete(fn)
+    }
+  }, [])
 
   const executeCommand = useCallback(
     (command: HotkeyCommand) => {
       if (command.action.type === 'navigate') {
         navigate(command.action.to)
+        setCommandPaletteOpen(false)
       } else if (command.action.type === 'function') {
         const handler = handlersRef.current.get(command.action.fn)
         if (handler) {
           handler()
         }
+        // Don't close palette for openCommandPalette — it handles its own toggle
+        if (command.action.fn !== 'openCommandPalette') {
+          setCommandPaletteOpen(false)
+        }
       }
-      setCommandPaletteOpen(false)
     },
     [navigate]
   )

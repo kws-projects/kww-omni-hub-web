@@ -1,0 +1,39 @@
+---
+description: Rules about code comments, preventing breaking changes, and verifying changes across pages
+alwaysApply: true
+---
+
+# Code Integrity & Change Safety
+
+## Important Comments
+
+Add concise comments to code when:
+- A component/hook has critical dependencies or assumptions (e.g., "This keyboard handler requires focus on the document, not inside inputs")
+- A layout decision affects other pages (e.g., "// Sidebar is sticky so it doesn't scroll with content — used by all pages")
+- An API/library has non-obvious behavior (e.g., "// MapLibre cannot change lineMetrics on existing source — must remount with new key")
+- A workaround exists for a known issue (e.g., "// Web Worker fallback: DOMParser unavailable in worker context")
+
+Do NOT add comments that just describe what code does. Only add comments that prevent future mistakes.
+
+## Preventing Breaking Changes
+
+Before modifying shared layout/components, verify ALL pages still work:
+- `src/components/layout/RootLayout.tsx` affects every page
+- `src/index.css` global styles affect every page
+- Changes to sidebar, navbar, or root flex container can break GPX editor layout
+
+## Verification Checklist
+
+After making UI changes:
+1. Run `yarn tsc` and `yarn lint`
+2. Check the home page is not scrollable (content fits viewport)
+3. Check sidebar language/theme controls are visible
+4. Check GPX editor panels are not squeezed
+5. Do NOT add UI elements that duplicate existing functionality
+
+## UI Duplication Prevention
+
+Before adding a new button/control, check if the same action already exists:
+- Toolbar already has tool buttons — don't add separate action buttons for the same tools
+- Chart Brush widget handles zoom/pan — no need for separate zoom tool
+- File list panel shows file names — timeline doesn't need to repeat them

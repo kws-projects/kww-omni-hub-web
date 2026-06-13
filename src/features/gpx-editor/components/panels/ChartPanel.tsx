@@ -111,7 +111,7 @@ export function ChartPanel() {
   } = useEditorStore()
   const [series, setSeries] = useState<SeriesConfig[]>(DEFAULT_SERIES)
   const [smoothing, setSmoothing] = useState(25)
-  const prevActiveFileId = useRef<string | null>(null)
+  const prevDetectionKey = useRef<string | null>(null)
 
   const activeActivity = activeFileId ? activities.get(activeFileId) : undefined
 
@@ -120,9 +120,12 @@ export function ChartPanel() {
     return activeActivity.tracks.flatMap(t => t.segments.flatMap(s => s.points))
   }, [activeActivity])
 
+  // Detect dynamic fields when activity data is actually available.
+  // Key on both fileId AND point count to re-run after async parsing completes.
   useEffect(() => {
-    if (activeFileId === prevActiveFileId.current) return
-    prevActiveFileId.current = activeFileId
+    const detectionKey = `${activeFileId}:${points.length}`
+    if (detectionKey === prevDetectionKey.current) return
+    prevDetectionKey.current = detectionKey
 
     if (points.length === 0) {
       setSeries(DEFAULT_SERIES)
@@ -139,7 +142,7 @@ export function ChartPanel() {
       key: field,
       labelKey: `dynamic:${field}`,
       color: DYNAMIC_COLORS[idx % DYNAMIC_COLORS.length],
-      enabled: true,
+      enabled: false,
     }))
 
     setSeries([...DEFAULT_SERIES, ...dynamicSeries])
@@ -208,7 +211,7 @@ export function ChartPanel() {
   }
 
   const availableSeries = series.filter(s => {
-    return points.some(p => p[s.key] !== undefined && p[s.key] !== 0)
+    return points.some(p => p[s.key] !== undefined)
   })
 
   return (

@@ -8,7 +8,6 @@ import type { Selection, TimeRange } from '../../types/editor'
 
 interface TimelineTrackProps {
   track: Track
-  activityName?: string
   activityId?: string
   timeRange: TimeRange
   selection: Selection | null
@@ -19,7 +18,6 @@ interface TimelineTrackProps {
 
 export function TimelineTrack({
   track,
-  activityName,
   timeRange,
   selection,
   isActive,
@@ -83,8 +81,6 @@ export function TimelineTrack({
     }
   }, [selection, track.id, timeRange])
 
-  const displayName = activityName || track.name
-
   return (
     <div
       className={cn(
@@ -94,13 +90,7 @@ export function TimelineTrack({
           : 'border-border bg-muted/30 hover:bg-muted/50'
       )}
     >
-      <span
-        className="mr-2 w-24 truncate text-[10px] font-medium text-muted-foreground"
-        title={displayName}
-      >
-        {displayName}
-      </span>
-
+      {/* File name already shown in FileListPanel — not duplicated here */}
       <div className="relative flex-1 h-6 rounded bg-background/50">
         {segments.map(seg => (
           <button

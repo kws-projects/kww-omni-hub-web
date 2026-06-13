@@ -48,6 +48,7 @@ interface EditorState {
   applyMerge: (trackIds: string[]) => void
   closeGap: (trackId: string, afterSegmentIndex: number) => void
   mergeFiles: (fileIds: string[]) => void
+  deleteMetric: (metricKey: string) => void
 
   pushHistory: () => void
   undo: () => void
@@ -187,6 +188,32 @@ export const useEditorStore = create<EditorState>((set, get) => {
 
       state.pushHistory()
       const updated = closeGap(activity, trackId, afterSegmentIndex)
+      const activities = new Map(state.activities)
+      activities.set(state.activeFileId, updated)
+      set({ activities })
+    },
+
+    deleteMetric: (metricKey: string) => {
+      const state = get()
+      if (!state.activeFileId) return
+      const activity = state.activities.get(state.activeFileId)
+      if (!activity) return
+
+      state.pushHistory()
+      const updated: Activity = {
+        ...activity,
+        tracks: activity.tracks.map(track => ({
+          ...track,
+          segments: track.segments.map(seg => ({
+            ...seg,
+            points: seg.points.map(point => {
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              const { [metricKey]: _removed, ...rest } = point
+              return rest as typeof point
+            }),
+          })),
+        })),
+      }
       const activities = new Map(state.activities)
       activities.set(state.activeFileId, updated)
       set({ activities })

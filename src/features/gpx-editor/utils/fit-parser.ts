@@ -28,7 +28,12 @@ export function parseFit(buffer: ArrayBuffer, fileName: string): Activity {
   const sessions = (messages.sessionMesgs ?? []) as unknown as FitSession[]
   const fileId = messages.fileIdMesgs?.[0] as unknown as FitFileId | undefined
 
-  const points = recordsToPoints(records)
+  // Build developer field name mapping from fieldDescriptionMesgs.
+  // The SDK uses numeric keys (0, 1, 2...) in record.developerFields;
+  // the actual human-readable names are in fieldDescriptionMesgs.
+  const devFieldNameMap = buildDevFieldNameMap(messages)
+
+  const points = recordsToPoints(records, devFieldNameMap)
   const metadata = extractMetadata(sessions, fileId, points)
 
   const segment: TrackSegment = {
@@ -68,8 +73,68 @@ interface FitRecord {
   [key: string]: unknown
 }
 
-function recordsToPoints(records: FitRecord[]): TrackPoint[] {
+interface FitFieldDescription {
+  key?: number
+  fieldName?: string
+  units?: string
+}
+
+function buildDevFieldNameMap(
+  messages: Record<string, unknown>
+): Map<string, string> {
+  const map = new Map<string, string>()
+  const fieldDescs = (messages.fieldDescriptionMesgs ?? []) as
+    | FitFieldDescription[]
+    | undefined
+
+  if (!fieldDescs) return map
+
+  for (const desc of fieldDescs) {
+    if (desc.key !== undefined && desc.fieldName) {
+      // Convert field name to a valid camelCase key for use in TrackPoint
+      // e.g. "Leg Spring Stiffness" -> "legSpringStiffness"
+      // e.g. "skin_temperature" -> "skinTemperature"
+      const cleanName = desc.fieldName
+        .replace(/[_\s]+/g, ' ')
+        .replace(/[^a-zA-Z0-9 ]/g, '')
+        .trim()
+        .replace(/\s+(.)/g, (_, c: string) => c.toUpperCase())
+        .replace(/^\w/, c => c.toLowerCase())
+      map.set(String(desc.key), cleanName || `devField${desc.key}`)
+    }
+  }
+
+  return map
+}
+
+function recordsToPoints(
+  records: FitRecord[],
+  devFieldNameMap: Map<string, string>
+): TrackPoint[] {
   const points: TrackPoint[] = []
+
+  const KNOWN_FIT_KEYS = new Set([
+    'timestamp',
+    'positionLat',
+    'positionLong',
+    'altitude',
+    'enhancedAltitude',
+    'heartRate',
+    'power',
+    'cadence',
+    'speed',
+    'enhancedSpeed',
+    'temperature',
+    'distance',
+    'developerFields',
+    'compressed_speed_distance',
+    'compressedSpeedDistance',
+    'compressedAccumulatedPower',
+    'cycles',
+    'fractionalCadence',
+    'enhancedRespirationRate',
+    'respirationRate',
+  ])
 
   for (const record of records) {
     const lat = semicirclesToDegrees(record.positionLat)
@@ -96,30 +161,23 @@ function recordsToPoints(records: FitRecord[]): TrackPoint[] {
     if (record.temperature !== undefined) point.temperature = record.temperature
     if (record.distance !== undefined) point.distance = record.distance
 
+    // Developer fields from FIT SDK use numeric keys; map them to readable names
     if (record.developerFields) {
-      for (const [key, value] of Object.entries(record.developerFields)) {
+      for (const [numericKey, value] of Object.entries(
+        record.developerFields
+      )) {
         if (typeof value === 'number' && isFinite(value)) {
-          point[key] = value
+          const fieldName =
+            devFieldNameMap.get(numericKey) ?? `devField${numericKey}`
+          // Skip if it would overwrite a standard field already set on point
+          if (!KNOWN_FIT_KEYS.has(fieldName) && !(fieldName in point)) {
+            point[fieldName] = value
+          }
         }
       }
     }
 
-    const KNOWN_FIT_KEYS = new Set([
-      'timestamp',
-      'positionLat',
-      'positionLong',
-      'altitude',
-      'enhancedAltitude',
-      'heartRate',
-      'power',
-      'cadence',
-      'speed',
-      'enhancedSpeed',
-      'temperature',
-      'distance',
-      'developerFields',
-      'compressed_speed_distance',
-    ])
+    // Also capture any other non-standard numeric fields directly on record
     for (const [key, value] of Object.entries(record)) {
       if (
         !KNOWN_FIT_KEYS.has(key) &&
