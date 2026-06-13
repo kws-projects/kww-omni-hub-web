@@ -26,7 +26,7 @@ const DEFAULT_SERIES: SeriesConfig[] = [
   {
     key: 'ele',
     labelKey: 'gpxEditor.chart.series.elevation',
-    color: '#d1d5db',
+    color: '#9ca3af',
     enabled: true,
   },
   {

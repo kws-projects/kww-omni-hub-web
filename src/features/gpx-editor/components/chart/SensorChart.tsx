@@ -1,3 +1,4 @@
+import { useTheme } from '@/app/providers/ThemeContext'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -47,6 +48,8 @@ export function SensorChart({
   onSelectionChange,
 }: SensorChartProps) {
   const { t } = useTranslation()
+  const { resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
   const [dragStart, setDragStart] = useState<number | null>(null)
   const [dragEnd, setDragEnd] = useState<number | null>(null)
   const isDragging = useRef(false)
@@ -189,9 +192,13 @@ export function SensorChart({
             x1={selectionStart}
             x2={selectionEnd}
             yAxisId={activeSeries[0]?.key}
-            fill="hsl(var(--primary) / 0.15)"
-            stroke="hsl(var(--primary) / 0.4)"
-            strokeWidth={1}
+            fill={
+              isDark ? 'rgba(99, 102, 241, 0.35)' : 'rgba(99, 102, 241, 0.15)'
+            }
+            stroke={
+              isDark ? 'rgba(129, 140, 248, 0.8)' : 'rgba(99, 102, 241, 0.5)'
+            }
+            strokeWidth={1.5}
           />
         )}
         {elevationSeries && (
@@ -199,9 +206,13 @@ export function SensorChart({
             yAxisId="ele"
             type="monotone"
             dataKey="ele"
-            stroke="hsl(var(--muted-foreground) / 0.25)"
+            stroke={
+              isDark ? 'rgba(156, 163, 175, 0.5)' : 'rgba(156, 163, 175, 0.2)'
+            }
             strokeWidth={1}
-            fill="hsl(var(--muted-foreground) / 0.06)"
+            fill={
+              isDark ? 'rgba(156, 163, 175, 0.15)' : 'rgba(209, 213, 219, 0.3)'
+            }
             dot={false}
             isAnimationActive={false}
           />

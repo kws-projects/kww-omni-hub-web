@@ -1,4 +1,4 @@
-import type { Feature } from 'geojson'
+import type { Feature, FeatureCollection } from 'geojson'
 import { useMemo } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 
@@ -14,17 +14,19 @@ export function SelectionHighlight({
   activity,
   selection,
 }: SelectionHighlightProps) {
-  const geojson = useMemo(() => {
-    const track = activity.tracks.find(t => t.id === selection.trackId)
-    if (!track) return null
+  const geojson: FeatureCollection | null = useMemo(() => {
+    const allPoints = activity.tracks.flatMap(t =>
+      t.segments.flatMap(s => s.points)
+    )
 
-    const segment = track.segments.find(s => s.id === selection.segmentId)
-    if (!segment) return null
-
-    const selectedPoints = segment.points.filter(
+    const selectedPoints = allPoints.filter(
       p =>
         p.timestamp >= selection.range.start &&
-        p.timestamp <= selection.range.end
+        p.timestamp <= selection.range.end &&
+        isFinite(p.lat) &&
+        isFinite(p.lon) &&
+        p.lat !== 0 &&
+        p.lon !== 0
     )
 
     if (selectedPoints.length < 2) return null
@@ -39,7 +41,7 @@ export function SelectionHighlight({
     }
 
     return {
-      type: 'FeatureCollection' as const,
+      type: 'FeatureCollection',
       features: [feature],
     }
   }, [activity, selection])
@@ -54,7 +56,7 @@ export function SelectionHighlight({
         paint={{
           'line-color': '#f59e0b',
           'line-width': 5,
-          'line-opacity': 0.8,
+          'line-opacity': 0.85,
         }}
         layout={{
           'line-join': 'round',

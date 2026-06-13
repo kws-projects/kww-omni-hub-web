@@ -10,6 +10,7 @@ import { useEditorStore } from '../../hooks/useEditorStore'
 import type { Activity } from '../../types/activity'
 import { MapControls } from '../map/MapControls'
 import type { RouteColorMetric } from '../map/MapControls'
+import { RouteEndpoints } from '../map/RouteEndpoints'
 import { RouteLayer } from '../map/RouteLayer'
 import { SelectionHighlight } from '../map/SelectionHighlight'
 
@@ -87,6 +88,7 @@ export function MapPanel() {
             colorMetric={colorMetric}
           />
         ))}
+        {activeActivity && <RouteEndpoints activity={activeActivity} />}
         {activeActivity && selection && (
           <SelectionHighlight activity={activeActivity} selection={selection} />
         )}
