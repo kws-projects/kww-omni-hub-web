@@ -31,7 +31,9 @@ export function parseFit(buffer: ArrayBuffer, fileName: string): Activity {
   // Build developer field name mapping from fieldDescriptionMesgs.
   // The SDK uses numeric keys (0, 1, 2...) in record.developerFields;
   // the actual human-readable names are in fieldDescriptionMesgs.
-  const devFieldNameMap = buildDevFieldNameMap(messages)
+  const devFieldNameMap = buildDevFieldNameMap(
+    messages as unknown as Record<string, unknown>
+  )
 
   const points = recordsToPoints(records, devFieldNameMap)
   const metadata = extractMetadata(sessions, fileId, points)
@@ -79,7 +81,7 @@ interface FitFieldDescription {
   units?: string
 }
 
-function buildDevFieldNameMap(
+export function buildDevFieldNameMap(
   messages: Record<string, unknown>
 ): Map<string, string> {
   const map = new Map<string, string>()
