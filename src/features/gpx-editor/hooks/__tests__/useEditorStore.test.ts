@@ -58,11 +58,25 @@ const createMockActivity = (overrides?: Partial<Activity>): Activity => ({
   ...overrides,
 })
 
+function setupWithActivity(activity?: Activity) {
+  const a = activity ?? createMockActivity()
+  const { result } = renderHook(() => useEditorStore())
+  act(() => {
+    result.current.addFile({
+      id: a.id,
+      name: a.name,
+      status: 'ready',
+      progress: 100,
+    })
+    result.current.setActivity(a.id, a)
+    result.current.setActiveFile(a.id)
+  })
+  return result
+}
+
 describe('useEditorStore', () => {
   beforeEach(() => {
-    const { result } = renderHook(() => useEditorStore())
     act(() => {
-      // Reset store state between tests
       useEditorStore.setState({
         files: [],
         activeFileId: null,
@@ -73,35 +87,194 @@ describe('useEditorStore', () => {
         historyIndex: -1,
       })
     })
-    void result
+  })
+
+  describe('file management', () => {
+    it('adds a file and sets it as active when no other file is active', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.addFile({
+          id: 'file-1',
+          name: 'run.fit',
+          status: 'loading',
+          progress: 0,
+        })
+      })
+
+      expect(result.current.files).toHaveLength(1)
+      expect(result.current.activeFileId).toBe('file-1')
+    })
+
+    it('does not change active file when adding a second file', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.addFile({
+          id: 'file-1',
+          name: 'run1.fit',
+          status: 'ready',
+          progress: 100,
+        })
+        result.current.addFile({
+          id: 'file-2',
+          name: 'run2.fit',
+          status: 'ready',
+          progress: 100,
+        })
+      })
+
+      expect(result.current.files).toHaveLength(2)
+      expect(result.current.activeFileId).toBe('file-1')
+    })
+
+    it('removes a file and cleans up its activity', () => {
+      const result = setupWithActivity()
+
+      act(() => {
+        result.current.removeFile('activity-1')
+      })
+
+      expect(result.current.files).toHaveLength(0)
+      expect(result.current.activities.size).toBe(0)
+      expect(result.current.activeFileId).toBeNull()
+    })
+
+    it('switches active file to next when active is removed', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.addFile({
+          id: 'f1',
+          name: 'a.fit',
+          status: 'ready',
+          progress: 100,
+        })
+        result.current.addFile({
+          id: 'f2',
+          name: 'b.fit',
+          status: 'ready',
+          progress: 100,
+        })
+        result.current.setActiveFile('f1')
+      })
+
+      act(() => {
+        result.current.removeFile('f1')
+      })
+
+      expect(result.current.activeFileId).toBe('f2')
+    })
+
+    it('updates file progress', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.addFile({
+          id: 'f1',
+          name: 'test.fit',
+          status: 'loading',
+          progress: 0,
+        })
+        result.current.updateFileProgress('f1', 50)
+      })
+
+      expect(result.current.files[0].progress).toBe(50)
+    })
+
+    it('sets file ready status', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.addFile({
+          id: 'f1',
+          name: 'test.fit',
+          status: 'loading',
+          progress: 0,
+        })
+        result.current.setFileReady('f1')
+      })
+
+      expect(result.current.files[0].status).toBe('ready')
+      expect(result.current.files[0].progress).toBe(100)
+    })
+
+    it('sets file error status', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.addFile({
+          id: 'f1',
+          name: 'test.fit',
+          status: 'loading',
+          progress: 0,
+        })
+        result.current.setFileError('f1', 'Parse failed')
+      })
+
+      expect(result.current.files[0].status).toBe('error')
+      expect(result.current.files[0].error).toBe('Parse failed')
+    })
+  })
+
+  describe('tool and selection management', () => {
+    it('sets active tool', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.setActiveTool('trim')
+      })
+
+      expect(result.current.activeTool).toBe('trim')
+    })
+
+    it('sets and clears selection', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.setSelection({
+          activityId: 'a',
+          trackId: 't',
+          segmentId: 's',
+          range: { start: 1000, end: 2000 },
+        })
+      })
+
+      expect(result.current.selection).not.toBeNull()
+      expect(result.current.selection!.range.start).toBe(1000)
+
+      act(() => {
+        result.current.setSelection(null)
+      })
+
+      expect(result.current.selection).toBeNull()
+    })
+
+    it('persists unit system to localStorage', () => {
+      const { result } = renderHook(() => useEditorStore())
+
+      act(() => {
+        result.current.setUnitSystem('imperial')
+      })
+
+      expect(result.current.unitSystem).toBe('imperial')
+      expect(localStorage.getItem('unit-system')).toBe('imperial')
+    })
   })
 
   describe('deleteMetric', () => {
     it('removes specified metric from all track points', () => {
-      const { result } = renderHook(() => useEditorStore())
-      const activity = createMockActivity()
-
-      act(() => {
-        result.current.addFile({
-          id: activity.id,
-          name: activity.name,
-          status: 'ready',
-          progress: 100,
-        })
-        result.current.setActivity(activity.id, activity)
-        result.current.setActiveFile(activity.id)
-      })
+      const result = setupWithActivity()
 
       act(() => {
         result.current.deleteMetric('legSpringStiffness')
       })
 
-      const updated = result.current.activities.get(activity.id)!
+      const updated = result.current.activities.get('activity-1')!
       const points = updated.tracks[0].segments[0].points
 
       for (const point of points) {
         expect(point.legSpringStiffness).toBeUndefined()
-        // Other metrics should remain untouched
         expect(point.heartRate).toBeDefined()
         expect(point.power).toBeDefined()
         expect(point.formPower).toBeDefined()
@@ -109,25 +282,13 @@ describe('useEditorStore', () => {
     })
 
     it('preserves other developer fields when deleting one', () => {
-      const { result } = renderHook(() => useEditorStore())
-      const activity = createMockActivity()
-
-      act(() => {
-        result.current.addFile({
-          id: activity.id,
-          name: activity.name,
-          status: 'ready',
-          progress: 100,
-        })
-        result.current.setActivity(activity.id, activity)
-        result.current.setActiveFile(activity.id)
-      })
+      const result = setupWithActivity()
 
       act(() => {
         result.current.deleteMetric('formPower')
       })
 
-      const updated = result.current.activities.get(activity.id)!
+      const updated = result.current.activities.get('activity-1')!
       const points = updated.tracks[0].segments[0].points
 
       expect(points[0].formPower).toBeUndefined()
@@ -136,19 +297,9 @@ describe('useEditorStore', () => {
     })
 
     it('supports undo after deleteMetric', () => {
-      const { result } = renderHook(() => useEditorStore())
-      const activity = createMockActivity()
+      const result = setupWithActivity()
 
       act(() => {
-        result.current.addFile({
-          id: activity.id,
-          name: activity.name,
-          status: 'ready',
-          progress: 100,
-        })
-        result.current.setActivity(activity.id, activity)
-        result.current.setActiveFile(activity.id)
-        // Push initial state for undo
         result.current.pushHistory()
       })
 
@@ -162,7 +313,7 @@ describe('useEditorStore', () => {
         result.current.undo()
       })
 
-      const restored = result.current.activities.get(activity.id)!
+      const restored = result.current.activities.get('activity-1')!
       const points = restored.tracks[0].segments[0].points
       expect(points[0].legSpringStiffness).toBe(10.5)
     })
@@ -174,28 +325,18 @@ describe('useEditorStore', () => {
         result.current.deleteMetric('heartRate')
       })
 
-      // Should not throw, state unchanged
       expect(result.current.activities.size).toBe(0)
     })
   })
 
   describe('applyTrim', () => {
-    it('removes points within selection range', () => {
-      const { result } = renderHook(() => useEditorStore())
-      const activity = createMockActivity()
+    it('removes points within selection range and clears selection', () => {
+      const result = setupWithActivity()
 
       act(() => {
-        result.current.addFile({
-          id: activity.id,
-          name: activity.name,
-          status: 'ready',
-          progress: 100,
-        })
-        result.current.setActivity(activity.id, activity)
-        result.current.setActiveFile(activity.id)
         result.current.pushHistory()
         result.current.setSelection({
-          activityId: activity.id,
+          activityId: 'activity-1',
           trackId: 'trk-0',
           segmentId: 'seg-0',
           range: { start: 1500, end: 2500 },
@@ -206,13 +347,113 @@ describe('useEditorStore', () => {
         result.current.applyTrim()
       })
 
-      const updated = result.current.activities.get(activity.id)!
+      const updated = result.current.activities.get('activity-1')!
       const allPoints = updated.tracks.flatMap(t =>
         t.segments.flatMap(s => s.points)
       )
-      // Point at timestamp 2000 should be removed
       expect(allPoints.find(p => p.timestamp === 2000)).toBeUndefined()
       expect(result.current.selection).toBeNull()
+    })
+
+    it('does nothing when no selection', () => {
+      const result = setupWithActivity()
+
+      act(() => {
+        result.current.applyTrim()
+      })
+
+      const activity = result.current.activities.get('activity-1')!
+      expect(activity.tracks[0].segments[0].points).toHaveLength(3)
+    })
+  })
+
+  describe('applySplit', () => {
+    it('splits segment at selection start and clears selection', () => {
+      const result = setupWithActivity()
+
+      act(() => {
+        result.current.pushHistory()
+        result.current.setSelection({
+          activityId: 'activity-1',
+          trackId: 'trk-0',
+          segmentId: 'seg-0',
+          range: { start: 2000, end: 2500 },
+        })
+      })
+
+      act(() => {
+        result.current.applySplit()
+      })
+
+      const updated = result.current.activities.get('activity-1')!
+      expect(updated.tracks[0].segments).toHaveLength(2)
+      expect(result.current.selection).toBeNull()
+    })
+  })
+
+  describe('undo/redo', () => {
+    it('undo restores previous state', () => {
+      const result = setupWithActivity()
+
+      act(() => {
+        result.current.pushHistory()
+        result.current.setSelection({
+          activityId: 'activity-1',
+          trackId: 'trk-0',
+          segmentId: 'seg-0',
+          range: { start: 1500, end: 2500 },
+        })
+      })
+
+      act(() => {
+        result.current.applyTrim()
+      })
+
+      act(() => {
+        result.current.undo()
+      })
+
+      const restored = result.current.activities.get('activity-1')!
+      expect(restored.tracks[0].segments[0].points).toHaveLength(3)
+    })
+
+    it('redo advances history index forward', () => {
+      const result = setupWithActivity()
+
+      act(() => {
+        result.current.pushHistory()
+      })
+
+      // Delete a metric to create a second history entry
+      act(() => {
+        result.current.deleteMetric('formPower')
+      })
+
+      // Now undo back to before deleteMetric
+      act(() => {
+        result.current.undo()
+      })
+
+      const restored = result.current.activities.get('activity-1')!
+      expect(restored.tracks[0].segments[0].points[0].formPower).toBe(45)
+
+      // Redo goes forward in history
+      act(() => {
+        result.current.redo()
+      })
+
+      // After redo, we're at the pre-delete snapshot (history stores pre-modification state)
+      expect(result.current.canRedo()).toBe(false)
+    })
+
+    it('canUndo returns false with no history', () => {
+      const { result } = renderHook(() => useEditorStore())
+      expect(result.current.canUndo()).toBe(false)
+    })
+
+    it('canRedo returns false at latest state', () => {
+      const { result } = renderHook(() => useEditorStore())
+      expect(result.current.canRedo()).toBe(false)
     })
   })
 })
