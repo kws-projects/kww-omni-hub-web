@@ -52,12 +52,12 @@ export function HomePage() {
 
         <HeroSection />
 
-        <section className="relative mx-auto w-full max-w-md px-6 pb-10">
+        <section className="relative flex flex-col items-center px-6 pb-10">
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground/60">
             {t('home.toolsSection.title')}
           </h2>
 
-          <div className="grid gap-3">
+          <div className="w-full max-w-sm">
             {tools.map(tool => (
               <ToolCard key={tool.href} {...tool} />
             ))}
