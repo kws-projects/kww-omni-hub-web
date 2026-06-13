@@ -7,11 +7,12 @@ import { useTranslation } from 'react-i18next'
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { i18n, t } = useTranslation()
 
-  const currentLang = supportedLanguages.find(l => l.code === i18n.language)
+  const resolved = i18n.resolvedLanguage ?? 'en'
+  const currentLang = supportedLanguages.find(l => l.code === resolved)
 
   return (
     <SelectPrimitive.Root
-      value={i18n.language}
+      value={resolved}
       onValueChange={value => i18n.changeLanguage(value)}
     >
       <SelectPrimitive.Trigger
