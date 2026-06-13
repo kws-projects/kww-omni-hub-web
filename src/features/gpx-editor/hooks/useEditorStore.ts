@@ -19,6 +19,12 @@ interface HistoryEntry {
   activities: Map<string, Activity>
 }
 
+export interface HoveredPoint {
+  lat: number
+  lon: number
+  timestamp: number
+}
+
 interface EditorState {
   files: FileEntry[]
   activeFileId: string | null
@@ -26,6 +32,7 @@ interface EditorState {
   activeTool: EditorTool
   selection: Selection | null
   unitSystem: UnitSystem
+  hoveredPoint: HoveredPoint | null
   history: HistoryEntry[]
   historyIndex: number
 
@@ -42,6 +49,7 @@ interface EditorState {
   setActiveTool: (tool: EditorTool) => void
   setSelection: (selection: Selection | null) => void
   setUnitSystem: (system: UnitSystem) => void
+  setHoveredPoint: (point: HoveredPoint | null) => void
 
   applyTrim: () => void
   applySplit: () => void
@@ -76,6 +84,7 @@ export const useEditorStore = create<EditorState>((set, get) => {
     activeTool: 'select',
     selection: null,
     unitSystem: getStoredUnitSystem(),
+    hoveredPoint: null,
     history: [],
     historyIndex: -1,
 
@@ -135,6 +144,7 @@ export const useEditorStore = create<EditorState>((set, get) => {
 
     setActiveTool: tool => set({ activeTool: tool }),
     setSelection: selection => set({ selection }),
+    setHoveredPoint: point => set({ hoveredPoint: point }),
 
     setUnitSystem: system => {
       localStorage.setItem('unit-system', system)

@@ -8,6 +8,7 @@ import type { MapRef } from 'react-map-gl/maplibre'
 
 import { useEditorStore } from '../../hooks/useEditorStore'
 import type { Activity } from '../../types/activity'
+import { HoverMarker } from '../map/HoverMarker'
 import { MapControls } from '../map/MapControls'
 import type { RouteColorMetric } from '../map/MapControls'
 import { RouteEndpoints } from '../map/RouteEndpoints'
@@ -21,7 +22,7 @@ export function MapPanel() {
   const mapRef = useRef<MapRef>(null)
   const [mapLoaded, setMapLoaded] = useState(false)
   const [colorMetric, setColorMetric] = useState<RouteColorMetric>('none')
-  const { activities, activeFileId, selection } = useEditorStore()
+  const { activities, activeFileId, selection, hoveredPoint } = useEditorStore()
 
   const activeActivity = activeFileId ? activities.get(activeFileId) : undefined
   const allActivities = useMemo(
@@ -92,6 +93,7 @@ export function MapPanel() {
         {activeActivity && selection && (
           <SelectionHighlight activity={activeActivity} selection={selection} />
         )}
+        {hoveredPoint && <HoverMarker point={hoveredPoint} />}
       </MapGL>
     </div>
   )

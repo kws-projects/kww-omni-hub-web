@@ -36,6 +36,9 @@ interface SensorChartProps {
   selectable?: boolean
   selection?: TimeRange | null
   onSelectionChange?: (range: TimeRange | null) => void
+  onHover?: (
+    point: { lat: number; lon: number; timestamp: number } | null
+  ) => void
 }
 
 export function SensorChart({
@@ -46,6 +49,7 @@ export function SensorChart({
   selectable = false,
   selection,
   onSelectionChange,
+  onHover,
 }: SensorChartProps) {
   const { t } = useTranslation()
   const { resolvedTheme } = useTheme()
@@ -90,6 +94,15 @@ export function SensorChart({
   const elevationSeries = activeSeries.find(s => s.key === 'ele')
   const otherSeries = activeSeries.filter(s => s.key !== 'ele')
 
+  // Build a timestamp→point lookup for hover
+  const pointsByTimestamp = useMemo(() => {
+    const map = new Map<number, TrackPoint>()
+    for (const p of points) {
+      map.set(p.timestamp, p)
+    }
+    return map
+  }, [points])
+
   const handleMouseDown = useCallback(
     (e: { activeLabel?: string | number }) => {
       if (!selectable || !e.activeLabel) return
@@ -104,10 +117,17 @@ export function SensorChart({
 
   const handleMouseMove = useCallback(
     (e: { activeLabel?: string | number }) => {
+      if (e.activeLabel) {
+        const ts = Number(e.activeLabel)
+        const point = pointsByTimestamp.get(ts)
+        if (point && isFinite(point.lat) && isFinite(point.lon)) {
+          onHover?.({ lat: point.lat, lon: point.lon, timestamp: ts })
+        }
+      }
       if (!isDragging.current || !e.activeLabel) return
       setDragEnd(Number(e.activeLabel))
     },
-    []
+    [pointsByTimestamp, onHover]
   )
 
   const handleMouseUp = useCallback(() => {
@@ -128,6 +148,13 @@ export function SensorChart({
     setDragEnd(null)
   }, [dragStart, dragEnd, onSelectionChange])
 
+  const handleMouseLeave = useCallback(() => {
+    onHover?.(null)
+    if (isDragging.current) {
+      handleMouseUp()
+    }
+  }, [onHover, handleMouseUp])
+
   const selectionStart =
     selection?.start ??
     (dragStart !== null && dragEnd !== null
@@ -147,9 +174,9 @@ export function SensorChart({
         data={chartData}
         margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
         onMouseDown={selectable ? handleMouseDown : undefined}
-        onMouseMove={selectable ? handleMouseMove : undefined}
+        onMouseMove={handleMouseMove}
         onMouseUp={selectable ? handleMouseUp : undefined}
-        onMouseLeave={selectable ? handleMouseUp : undefined}
+        onMouseLeave={handleMouseLeave}
       >
         <CartesianGrid
           strokeDasharray="3 3"

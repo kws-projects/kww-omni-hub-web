@@ -1,7 +1,7 @@
 import { CommandPalette } from '@/components/ui/CommandPalette'
 import { HotkeyProvider, useHotkeys } from '@/components/ui/HotkeyProvider'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
+import { SuspenseWithProgress } from '@/components/ui/SuspenseWithProgress'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { navigation } from '@/config/navigation'
@@ -9,7 +9,7 @@ import { usePageTracking } from '@/hooks/usePageTracking'
 import { formatShortcut } from '@/lib/hotkeys'
 import { cn } from '@/lib/utils'
 import { Menu, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
-import { Suspense, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 
@@ -41,7 +41,7 @@ function RootLayoutInner() {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex flex-col border-r border-sidebar-border bg-sidebar-background transition-all duration-200 lg:sticky lg:top-0 lg:h-screen',
+          'fixed inset-y-0 left-0 z-40 flex flex-col overflow-hidden border-r border-sidebar-border bg-sidebar-background transition-[width] duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen',
           sidebarCollapsed ? 'w-16' : 'w-64',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
@@ -107,7 +107,7 @@ function RootLayoutInner() {
           ) : (
             <button
               onClick={() => setCommandPaletteOpen(true)}
-              className="flex w-full items-center gap-2 rounded-md border border-sidebar-border bg-sidebar-background px-3 py-1.5 text-sm text-sidebar-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+              className="flex w-full items-center gap-2 whitespace-nowrap overflow-hidden rounded-md border border-sidebar-border bg-sidebar-background px-3 py-1.5 text-sm text-sidebar-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
             >
               <Search className="size-3.5 shrink-0" />
               <span className="flex-1 text-left truncate">
@@ -141,7 +141,7 @@ function RootLayoutInner() {
                   to={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    'flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                     sidebarCollapsed && 'justify-center px-2',
                     isActive
                       ? 'bg-sidebar-accent text-sidebar-accent-foreground'
@@ -158,14 +158,14 @@ function RootLayoutInner() {
 
         <div
           className={cn(
-            'border-t border-sidebar-border px-2 py-4',
+            'overflow-hidden border-t border-sidebar-border px-2 py-4',
             sidebarCollapsed && 'flex flex-col items-center gap-2'
           )}
         >
           {sidebarCollapsed ? (
             <ThemeToggle />
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 whitespace-nowrap">
               <LanguageSwitcher className="flex-1" />
               <ThemeToggle />
             </div>
@@ -192,9 +192,9 @@ function RootLayoutInner() {
         </header>
 
         <main className="flex-1 min-h-0">
-          <Suspense fallback={<LoadingSpinner />}>
+          <SuspenseWithProgress>
             <Outlet />
-          </Suspense>
+          </SuspenseWithProgress>
         </main>
       </div>
 

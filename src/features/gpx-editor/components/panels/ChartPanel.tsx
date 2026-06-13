@@ -2,6 +2,7 @@ import { Activity } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import type { HoveredPoint } from '../../hooks/useEditorStore'
 import { useEditorStore } from '../../hooks/useEditorStore'
 import type { TrackPoint } from '../../types/activity'
 import type { TimeRange } from '../../types/editor'
@@ -108,6 +109,7 @@ export function ChartPanel() {
     activeTool,
     selection,
     setSelection,
+    setHoveredPoint,
   } = useEditorStore()
   const [series, setSeries] = useState<SeriesConfig[]>(DEFAULT_SERIES)
   const [smoothing, setSmoothing] = useState(25)
@@ -153,6 +155,13 @@ export function ChartPanel() {
       prev.map(s => (s.key === key ? { ...s, enabled: !s.enabled } : s))
     )
   }
+
+  const handleHover = useCallback(
+    (point: HoveredPoint | null) => {
+      setHoveredPoint(point)
+    },
+    [setHoveredPoint]
+  )
 
   const isSelectable =
     activeTool === 'select' || activeTool === 'trim' || activeTool === 'split'
@@ -237,6 +246,7 @@ export function ChartPanel() {
           selectable={isSelectable}
           selection={chartSelection}
           onSelectionChange={handleSelectionChange}
+          onHover={handleHover}
         />
       </div>
     </div>

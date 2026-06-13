@@ -26,14 +26,28 @@ Before modifying shared layout/components, verify ALL pages still work:
 - `src/index.css` global styles affect every page
 - Changes to sidebar, navbar, or root flex container can break GPX editor layout
 
+### Layout Constraints (DO NOT BREAK)
+
+These invariants MUST be preserved:
+- Root: `div.flex.h-screen` — viewport-height flex row
+- Content column: `div.flex.flex-1.flex-col.min-h-0` — must have `min-h-0` to prevent overflow
+- Main: `main.flex-1.min-h-0` — pages fill remaining height
+- SuspenseWithProgress wrapper div: must have `h-full` so child pages can use full height
+- HomePage: must NOT be scrollable (hero + tools + footer fit in one viewport)
+- GPX Editor: depends on `h-full` propagation from main → SuspenseWithProgress → page
+
+When wrapping `<Outlet>` or page content in new elements, ALWAYS add `h-full` to preserve height propagation.
+
 ## Verification Checklist
 
 After making UI changes:
 1. Run `yarn tsc` and `yarn lint`
-2. Check the home page is not scrollable (content fits viewport)
-3. Check sidebar language/theme controls are visible
-4. Check GPX editor panels are not squeezed
-5. Do NOT add UI elements that duplicate existing functionality
+2. Open browser and visually check:
+   - Home page is NOT scrollable (content fits viewport)
+   - Sidebar language/theme controls are visible and not pushed off-screen
+   - GPX editor panels are NOT squeezed
+   - Navigation between pages works (no blank/broken states)
+3. Do NOT add UI elements that duplicate existing functionality
 
 ## UI Duplication Prevention
 
