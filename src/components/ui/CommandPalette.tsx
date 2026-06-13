@@ -9,10 +9,16 @@ import { useHotkeys } from './HotkeyProvider'
 
 export function CommandPalette() {
   const { t } = useTranslation()
-  const { commands, commandPaletteOpen, setCommandPaletteOpen, executeCommand } =
-    useHotkeys()
+  const {
+    commands,
+    commandPaletteOpen,
+    setCommandPaletteOpen,
+    executeCommand,
+  } = useHotkeys()
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const [visible, setVisible] = useState(false)
+  const [animating, setAnimating] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
 
@@ -36,9 +42,17 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (commandPaletteOpen) {
+      setVisible(true)
       setQuery('')
       setSelectedIndex(0)
-      setTimeout(() => inputRef.current?.focus(), 0)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setAnimating(true))
+      })
+      setTimeout(() => inputRef.current?.focus(), 50)
+    } else {
+      setAnimating(false)
+      const timer = setTimeout(() => setVisible(false), 200)
+      return () => clearTimeout(timer)
     }
   }, [commandPaletteOpen])
 
@@ -68,16 +82,26 @@ export function CommandPalette() {
     }
   }
 
-  if (!commandPaletteOpen) return null
+  if (!visible) return null
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh]">
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+        className={cn(
+          'fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-200',
+          animating ? 'opacity-100' : 'opacity-0'
+        )}
         onClick={() => setCommandPaletteOpen(false)}
         aria-hidden="true"
       />
-      <div className="relative w-full max-w-lg overflow-hidden rounded-xl border bg-popover shadow-2xl">
+      <div
+        className={cn(
+          'relative w-full max-w-lg overflow-hidden rounded-xl border bg-popover shadow-2xl transition-all duration-200',
+          animating
+            ? 'opacity-100 scale-100 translate-y-0'
+            : 'opacity-0 scale-95 -translate-y-2'
+        )}
+      >
         <div className="flex items-center border-b px-4">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <input
@@ -100,53 +124,51 @@ export function CommandPalette() {
               {t('commandPalette.noResults')}
             </p>
           ) : (
-            Array.from(groupedCommands.entries()).map(
-              ([group, cmds]) => (
-                <div key={group}>
-                  <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
-                    {t(`commands.groups.${group}`)}
-                  </p>
-                  {cmds.map(cmd => {
-                    const globalIdx = filteredCommands.indexOf(cmd)
-                    const isSelected = globalIdx === selectedIndex
-                    const Icon = cmd.icon
-                    return (
-                      <button
-                        key={cmd.id}
-                        data-selected={isSelected}
-                        onClick={() => executeCommand(cmd)}
-                        onMouseEnter={() => setSelectedIndex(globalIdx)}
-                        className={cn(
-                          'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
-                          isSelected
-                            ? 'bg-accent text-accent-foreground'
-                            : 'text-popover-foreground'
-                        )}
-                      >
-                        {Icon && (
-                          <Icon className="size-4 shrink-0 text-muted-foreground" />
-                        )}
-                        <span className="flex-1 text-left">
-                          {t(cmd.labelKey)}
+            Array.from(groupedCommands.entries()).map(([group, cmds]) => (
+              <div key={group}>
+                <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+                  {t(`commands.groups.${group}`)}
+                </p>
+                {cmds.map(cmd => {
+                  const globalIdx = filteredCommands.indexOf(cmd)
+                  const isSelected = globalIdx === selectedIndex
+                  const Icon = cmd.icon
+                  return (
+                    <button
+                      key={cmd.id}
+                      data-selected={isSelected}
+                      onClick={() => executeCommand(cmd)}
+                      onMouseEnter={() => setSelectedIndex(globalIdx)}
+                      className={cn(
+                        'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
+                        isSelected
+                          ? 'bg-accent text-accent-foreground'
+                          : 'text-popover-foreground'
+                      )}
+                    >
+                      {Icon && (
+                        <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      )}
+                      <span className="flex-1 text-left">
+                        {t(cmd.labelKey)}
+                      </span>
+                      {cmd.shortcut && (
+                        <span className="flex items-center gap-1">
+                          {formatShortcut(cmd.shortcut).map((key, i) => (
+                            <kbd
+                              key={i}
+                              className="rounded border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                            >
+                              {key}
+                            </kbd>
+                          ))}
                         </span>
-                        {cmd.shortcut && (
-                          <span className="flex items-center gap-1">
-                            {formatShortcut(cmd.shortcut).map((key, i) => (
-                              <kbd
-                                key={i}
-                                className="rounded border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
-                              >
-                                {key}
-                              </kbd>
-                            ))}
-                          </span>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
-              )
-            )
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            ))
           )}
         </div>
       </div>
