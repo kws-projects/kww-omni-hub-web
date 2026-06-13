@@ -11,7 +11,6 @@ const tools = [
     descriptionKey: 'home.features.gpxEditor.description',
     href: '/gpx-editor',
     icon: Map,
-    gradient: 'bg-gradient-to-br from-info to-success',
   },
 ]
 
@@ -20,25 +19,45 @@ export function HomePage() {
   const { t } = useTranslation()
 
   return (
-    <div className="flex flex-col">
-      <HeroSection />
+    <div className="flex h-full flex-col">
+      <div className="flex flex-1 flex-col">
+        <HeroSection />
 
-      <section className="mx-auto w-full max-w-5xl px-6 py-10 lg:py-12">
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold tracking-tight">
-            {t('home.toolsSection.title')}
-          </h2>
-          <p className="mt-1 text-muted-foreground">
-            {t('home.toolsSection.description')}
+        <section className="mx-auto w-full max-w-3xl px-6 pb-16">
+          <div className="mb-6">
+            <h2 className="text-lg font-semibold tracking-tight">
+              {t('home.toolsSection.title')}
+            </h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              {t('home.toolsSection.description')}
+            </p>
+          </div>
+
+          <div className="grid gap-3">
+            {tools.map(tool => (
+              <ToolCard key={tool.href} {...tool} />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <footer className="border-t border-border/40 px-6 py-5">
+        <div className="mx-auto max-w-3xl text-center text-xs text-muted-foreground/70">
+          <p>
+            {t('footer.designedBy')}{' '}
+            <a
+              href="https://www.kwwdev.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+            >
+              Kenneth Wong
+            </a>
+            .
           </p>
+          <p className="mt-1">&copy; 2026 Kenneth Wong. All Rights Reserved.</p>
         </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map(tool => (
-            <ToolCard key={tool.href} {...tool} />
-          ))}
-        </div>
-      </section>
+      </footer>
     </div>
   )
 }

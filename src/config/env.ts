@@ -6,7 +6,7 @@
  * discoverable across the app.
  */
 export const env = {
-  appName: import.meta.env.VITE_APP_NAME ?? 'KWW Omni Hub',
+  appName: import.meta.env.VITE_APP_NAME ?? 'Omni Hub',
   appVersion: import.meta.env.VITE_APP_VERSION ?? '',
   mode: import.meta.env.MODE,
   isProduction: import.meta.env.PROD,

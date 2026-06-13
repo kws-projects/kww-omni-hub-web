@@ -150,6 +150,9 @@
     "darkMode": "ダーク",
     "systemMode": "システム"
   },
+  "footer": {
+    "designedBy": "ウェブサイトのデザイン・制作："
+  },
   "notFound": {
     "title": "ページが見つかりません",
     "description": "お探しのページは存在しないか、移動されました。",

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "KWW Omni Hub",
+    "name": "Omni Hub",
     "description": "A collection of useful tools for daily life"
   },
   "nav": {
@@ -149,6 +149,9 @@
     "lightMode": "Light",
     "darkMode": "Dark",
     "systemMode": "System"
+  },
+  "footer": {
+    "designedBy": "Website designed and created by"
   },
   "notFound": {
     "title": "Page Not Found",

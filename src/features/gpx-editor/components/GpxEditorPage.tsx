@@ -213,7 +213,7 @@ export default function GpxEditorPage() {
 
           <ResizeHandle orientation="horizontal" />
 
-          <Panel defaultSize="120px" minSize="80px" maxSize="300px">
+          <Panel defaultSize="160px" minSize="80px" maxSize="400px">
             <TimelinePanel />
           </Panel>
         </Group>

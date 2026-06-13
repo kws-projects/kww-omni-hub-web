@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "KWW Omni Hub",
+    "name": "Omni Hub",
     "description": "一系列實用的日常生活工具"
   },
   "nav": {
@@ -149,6 +149,9 @@
     "lightMode": "淺色",
     "darkMode": "深色",
     "systemMode": "系統"
+  },
+  "footer": {
+    "designedBy": "網站設計與製作由"
   },
   "notFound": {
     "title": "找不到頁面",

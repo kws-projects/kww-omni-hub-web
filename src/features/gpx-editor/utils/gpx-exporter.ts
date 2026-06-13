@@ -3,7 +3,7 @@ import type { Activity } from '../types/activity'
 export function activityToGpx(activity: Activity): string {
   const lines: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<gpx version="1.1" creator="KWW Omni Hub"',
+    '<gpx version="1.1" creator="Omni Hub"',
     '  xmlns="http://www.topografix.com/GPX/1/1"',
     '  xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">',
     '  <metadata>',

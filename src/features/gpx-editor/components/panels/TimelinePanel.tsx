@@ -14,7 +14,7 @@ interface MetricTrack {
 }
 
 const KNOWN_METRIC_COLORS: Record<string, string> = {
-  ele: '#9ca3af',
+  ele: '#d1d5db',
   heartRate: '#ef4444',
   power: '#a855f7',
   cadence: '#f97316',
