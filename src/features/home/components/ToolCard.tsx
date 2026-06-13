@@ -21,21 +21,20 @@ export function ToolCard({
   return (
     <Link
       to={href}
-      className="group relative flex items-start gap-5 rounded-xl border border-border/60 bg-card p-6 transition-all duration-200 hover:border-border hover:bg-accent/30 hover:shadow-sm"
+      className="group flex items-center gap-4 rounded-lg border border-border/50 bg-card/50 px-4 py-3 backdrop-blur-sm transition-all hover:border-border hover:bg-card"
     >
-      <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
-        <Icon className="size-5" />
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
+        <Icon className="size-4" />
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-card-foreground">{t(titleKey)}</h3>
-          <ArrowRight className="size-3.5 text-muted-foreground opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5" />
-        </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+        <h3 className="text-sm font-medium text-foreground">{t(titleKey)}</h3>
+        <p className="mt-0.5 truncate text-xs text-muted-foreground">
           {t(descriptionKey)}
         </p>
       </div>
+
+      <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/40 transition-all group-hover:text-muted-foreground group-hover:translate-x-0.5" />
     </Link>
   )
 }

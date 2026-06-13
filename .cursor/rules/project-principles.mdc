@@ -20,17 +20,28 @@ When the user provides new principles or conventions, append them to the appropr
 - If a component is only used within a single feature, keep it in `src/features/<feature>/components/`
 - Create new components freely when shadcn does not provide what's needed
 
+## Internationalization (i18n)
+
+- Locale files are split by feature: `src/i18n/locales/<lang>/common.json`, `home.json`, `gpxEditor.json`, etc.
+- Each locale folder has an `index.ts` barrel that merges all JSON files into one object
+- `common.json` is for truly shared strings only (app name, nav, common UI labels, commands, footer)
+- Feature-specific translations belong in their own file (e.g., `gpxEditor.json`)
+- When adding a new feature, create a new locale JSON file per language and import it in each `index.ts`
+
 ## Code Quality
 
 - Always use best practices; avoid hacky methods
 - Use `dotenv-cli` for environment variable loading (no hardcoded env values)
 - Separate type imports (`import type { X }`) to satisfy `verbatimModuleSyntax`
 
-## Styling
+## Styling & Theming
 
 - Tailwind CSS v4 with OKLCH CSS custom properties (no `tailwind.config` file)
 - shadcn/ui "new-york" style as the design system base
 - Use `cn()` from `src/lib/utils.ts` for conditional class merging
+- **All visual elements MUST look good in BOTH light and dark themes** — always verify both
+- For p5.js sketches: use `isDark()` check and render with appropriate colors per theme (e.g., white particles on dark bg, dark particles on light bg)
+- p5 sketches must be lifecycle-managed: pause with `noLoop()` when off-screen or tab hidden, `remove()` on unmount
 
 ## Hotkeys & Command Palette
 

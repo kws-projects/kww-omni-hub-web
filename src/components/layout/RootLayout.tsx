@@ -4,30 +4,13 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { navigation } from '@/config/navigation'
 import { formatShortcut } from '@/lib/hotkeys'
 import { cn } from '@/lib/utils'
-import {
-  Home,
-  Map,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Search,
-  X,
-} from 'lucide-react'
+import { Menu, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-
-const navigation = [
-  { key: 'nav.home', href: '/', icon: Home, shortcut: ['meta', '1'] },
-  {
-    key: 'nav.gpxEditor',
-    href: '/gpx-editor',
-    icon: Map,
-    shortcut: ['meta', '2'],
-  },
-]
 
 export function RootLayout() {
   return (
@@ -45,7 +28,7 @@ function RootLayoutInner() {
     useHotkeys()
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen">
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/50 lg:hidden"
@@ -188,7 +171,7 @@ function RootLayoutInner() {
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col min-h-0">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:hidden">
           <button
             onClick={() => setMobileOpen(true)}
@@ -206,7 +189,7 @@ function RootLayoutInner() {
           </button>
         </header>
 
-        <main className="flex-1">
+        <main className="flex-1 min-h-0">
           <Suspense fallback={<LoadingSpinner />}>
             <Outlet />
           </Suspense>

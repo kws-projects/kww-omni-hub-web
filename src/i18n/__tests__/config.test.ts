@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import { supportedLanguages } from '../config'
-import en from '../locales/en/common.json'
-import ja from '../locales/ja/common.json'
-import zhTW from '../locales/zh-TW/common.json'
+import en from '../locales/en'
+import ja from '../locales/ja'
+import zhTW from '../locales/zh-TW'
 
 function getKeys(obj: Record<string, unknown>, prefix = ''): string[] {
   const keys: string[] = []
@@ -75,7 +75,7 @@ describe('translation completeness', () => {
   it('no translation values are empty strings', () => {
     const allLocales = { en, 'zh-TW': zhTW, ja }
     for (const [locale, translations] of Object.entries(allLocales)) {
-      const keys = getKeys(translations)
+      const keys = getKeys(translations as Record<string, unknown>)
       for (const key of keys) {
         const value = key
           .split('.')

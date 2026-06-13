@@ -1,0 +1,18 @@
+{
+  "home": {
+    "hero": {
+      "title": "Omni Hub",
+      "subtitle": "日常のワークフローを効率化するウェブツール集。高速、プライベート、いつでもアクセス可能。"
+    },
+    "toolsSection": {
+      "title": "ツール",
+      "description": "ツールを選んで始めましょう"
+    },
+    "features": {
+      "gpxEditor": {
+        "title": "GPX / FIT エディタ",
+        "description": "GPX・FIT形式のGPSトラックファイルを編集・可視化・変換"
+      }
+    }
+  }
+}

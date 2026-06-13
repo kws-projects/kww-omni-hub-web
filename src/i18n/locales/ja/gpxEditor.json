@@ -1,0 +1,94 @@
+{
+  "gpxEditor": {
+    "title": "GPX / FIT エディタ",
+    "description": "GPSトラックファイルをアップロードして編集",
+    "upload": "ファイルをアップロード",
+    "supportedFormats": "対応形式: GPX, FIT",
+    "dropzone": "ファイルをここにドロップまたはクリックして選択",
+    "toolbar": {
+      "import": "インポート",
+      "export": "エクスポート",
+      "undo": "元に戻す",
+      "redo": "やり直す"
+    },
+    "tools": {
+      "select": "選択",
+      "selectDesc": "グラフ上でドラッグして時間範囲を選択",
+      "trim": "トリム",
+      "trimDesc": "選択したデータポイントを削除",
+      "split": "分割",
+      "splitDesc": "選択位置でセグメントを分割",
+      "merge": "結合",
+      "mergeDesc": "選択したファイルを一つに結合"
+    },
+    "toolHint": {
+      "select": "グラフ上でドラッグして範囲を選択",
+      "selectReady": "選択中 — プロパティで詳細を確認",
+      "trim": "グラフ上でドラッグして選択し、✂をもう一度クリックで削除",
+      "trimReady": "✂をクリックまたはDeleteキーで選択データを削除",
+      "split": "グラフ上でドラッグして選択し、⊞をもう一度クリックで分割",
+      "splitReady": "⊞をクリックして選択開始位置でセグメントを分割",
+      "merge": "複数ファイルをインポートし、ファイルリストから結合"
+    },
+    "fileList": {
+      "title": "ファイル",
+      "empty": "ファイルがありません。GPXまたはFITファイルをインポートしてください。"
+    },
+    "map": {
+      "colorNone": "単色",
+      "colorHR": "心拍数",
+      "colorSpeed": "速度",
+      "colorElevation": "標高",
+      "colorPower": "パワー",
+      "colorCadence": "ケイデンス"
+    },
+    "panels": {
+      "map": {
+        "placeholder": "ファイルを読み込むとルートが表示されます"
+      },
+      "chart": {
+        "placeholder": "センサーデータのグラフがここに表示されます"
+      },
+      "timeline": {
+        "title": "タイムライン",
+        "placeholder": "トラックセグメントが表示されます",
+        "closeGap": "ギャップを閉じる（タイムスタンプをシフト）"
+      },
+      "properties": {
+        "title": "プロパティ",
+        "placeholder": "ポイントまたはセグメントを選択して詳細を表示"
+      }
+    },
+    "chart": {
+      "smoothing": "スムーズ",
+      "series": {
+        "elevation": "標高",
+        "heartRate": "心拍数",
+        "power": "パワー",
+        "cadence": "ケイデンス",
+        "speed": "速度",
+        "temperature": "温度"
+      }
+    },
+    "properties": {
+      "fileInfo": "ファイル情報",
+      "name": "名前",
+      "sport": "スポーツ",
+      "format": "フォーマット",
+      "points": "ポイント数",
+      "tracks": "トラック数",
+      "stats": "統計",
+      "duration": "時間",
+      "distance": "距離",
+      "elevation": "標高",
+      "heartRate": "心拍数",
+      "power": "パワー",
+      "selection": "選択範囲",
+      "selectedPoints": "ポイント数",
+      "elevChange": "標高差",
+      "settings": "設定",
+      "metric": "メートル法",
+      "imperial": "ヤード・ポンド法"
+    }
+  }
+}

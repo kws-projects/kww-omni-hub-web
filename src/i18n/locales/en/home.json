@@ -1,0 +1,18 @@
+{
+  "home": {
+    "hero": {
+      "title": "Omni Hub",
+      "subtitle": "Web-based tools for your daily workflows. Fast, private, and always accessible."
+    },
+    "toolsSection": {
+      "title": "Tools",
+      "description": "Pick a tool to get started"
+    },
+    "features": {
+      "gpxEditor": {
+        "title": "GPX / FIT Editor",
+        "description": "Edit, visualize, and convert GPS track files including GPX and FIT formats"
+      }
+    }
+  }
+}

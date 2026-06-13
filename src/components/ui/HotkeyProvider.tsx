@@ -42,6 +42,7 @@ export function HotkeyProvider({ children }: { children: ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsedState] = useState(() => {
     const stored = localStorage.getItem(SIDEBAR_STORAGE_KEY)
+    if (stored === null) return true
     return stored === 'true'
   })
 

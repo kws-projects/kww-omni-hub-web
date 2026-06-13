@@ -9,130 +9,6 @@
     "tools": "工具",
     "settings": "設定"
   },
-  "home": {
-    "hero": {
-      "badge": "開源工具集",
-      "titleLine1": "你的個人",
-      "titleLine2": "生產力中心",
-      "description": "一套精心設計的網頁工具，旨在簡化你的日常工作流程。快速、私密，隨時可用。",
-      "cta": "探索工具"
-    },
-    "toolsSection": {
-      "title": "可用工具",
-      "description": "選擇一個工具開始使用"
-    },
-    "features": {
-      "gpxEditor": {
-        "title": "GPX / FIT 編輯器",
-        "description": "編輯、視覺化及轉換 GPS 軌跡檔案，支援 GPX 和 FIT 格式"
-      }
-    }
-  },
-  "gpxEditor": {
-    "title": "GPX / FIT 編輯器",
-    "description": "上傳並編輯你的 GPS 軌跡檔案",
-    "upload": "上傳檔案",
-    "supportedFormats": "支援格式：GPX、FIT",
-    "dropzone": "將檔案拖曳至此或點擊瀏覽",
-    "toolbar": {
-      "import": "匯入",
-      "export": "匯出",
-      "undo": "復原",
-      "redo": "重做"
-    },
-    "tools": {
-      "select": "選取",
-      "selectDesc": "在圖表上拖曳以選取時間範圍",
-      "trim": "裁剪",
-      "trimDesc": "刪除選取的資料點",
-      "split": "分割",
-      "splitDesc": "在選取位置切割段落",
-      "merge": "合併",
-      "mergeDesc": "將選取的檔案合併為一個"
-    },
-    "toolHint": {
-      "select": "在圖表上拖曳以選取範圍",
-      "selectReady": "已選取範圍 — 在屬性面板檢視詳情",
-      "trim": "在圖表上拖曳選取，再點 ✂ 刪除",
-      "trimReady": "點 ✂ 或按 Delete 刪除選取資料",
-      "split": "在圖表上拖曳選取，再點 ⊞ 分割",
-      "splitReady": "點 ⊞ 在選取起點分割段落",
-      "merge": "匯入多個檔案後，從檔案列表合併"
-    },
-    "fileList": {
-      "title": "檔案",
-      "empty": "尚未載入檔案。匯入 GPX 或 FIT 檔案以開始。"
-    },
-    "map": {
-      "colorNone": "單色",
-      "colorHR": "心率",
-      "colorSpeed": "速度",
-      "colorElevation": "海拔",
-      "colorPower": "功率",
-      "colorCadence": "踏頻"
-    },
-    "panels": {
-      "map": {
-        "placeholder": "載入檔案後將在此顯示路線地圖"
-      },
-      "chart": {
-        "placeholder": "感測器數據圖表將顯示在此"
-      },
-      "timeline": {
-        "title": "時間軸",
-        "placeholder": "時間軸將顯示軌跡段落",
-        "closeGap": "關閉間隔（位移時間戳記）"
-      },
-      "properties": {
-        "title": "屬性",
-        "placeholder": "選取一個點或段落以檢視詳情"
-      }
-    },
-    "chart": {
-      "smoothing": "平滑",
-      "series": {
-        "elevation": "海拔",
-        "heartRate": "心率",
-        "power": "功率",
-        "cadence": "踏頻",
-        "speed": "速度",
-        "temperature": "溫度"
-      }
-    },
-    "properties": {
-      "fileInfo": "檔案資訊",
-      "name": "名稱",
-      "sport": "運動",
-      "format": "格式",
-      "points": "點數",
-      "tracks": "軌跡",
-      "stats": "統計數據",
-      "duration": "時間",
-      "distance": "距離",
-      "elevation": "海拔",
-      "heartRate": "心率",
-      "power": "功率",
-      "selection": "選取範圍",
-      "selectedPoints": "已選點數",
-      "elevChange": "海拔變化",
-      "settings": "設定",
-      "metric": "公制",
-      "imperial": "英制"
-    }
-  },
-  "commands": {
-    "openCommandPalette": "命令面板",
-    "toggleSidebar": "切換側邊欄",
-    "toggleTheme": "切換主題",
-    "groups": {
-      "navigation": "導覽",
-      "app": "應用程式"
-    }
-  },
-  "commandPalette": {
-    "placeholder": "輸入命令或搜尋...",
-    "noResults": "找不到結果。"
-  },
   "common": {
     "loading": "載入中...",
     "error": "發生錯誤",
@@ -157,5 +33,18 @@
     "title": "找不到頁面",
     "description": "你正在尋找的頁面不存在或已被移動。",
     "goHome": "回到首頁"
+  },
+  "commands": {
+    "openCommandPalette": "命令面板",
+    "toggleSidebar": "切換側邊欄",
+    "toggleTheme": "切換主題",
+    "groups": {
+      "navigation": "導覽",
+      "app": "應用程式"
+    }
+  },
+  "commandPalette": {
+    "placeholder": "輸入命令或搜尋...",
+    "noResults": "找不到結果。"
   }
 }

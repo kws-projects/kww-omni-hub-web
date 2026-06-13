@@ -1,0 +1,18 @@
+{
+  "home": {
+    "hero": {
+      "title": "Omni Hub",
+      "subtitle": "簡化日常工作流程的網頁工具集。快速、私密，隨時可用。"
+    },
+    "toolsSection": {
+      "title": "工具",
+      "description": "選擇一個工具開始使用"
+    },
+    "features": {
+      "gpxEditor": {
+        "title": "GPX / FIT 編輯器",
+        "description": "編輯、視覺化及轉換 GPS 軌跡檔案，支援 GPX 和 FIT 格式"
+      }
+    }
+  }
+}

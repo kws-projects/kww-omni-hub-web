@@ -9,130 +9,6 @@
     "tools": "Tools",
     "settings": "Settings"
   },
-  "home": {
-    "hero": {
-      "badge": "Open Source Toolkit",
-      "titleLine1": "Your Personal",
-      "titleLine2": "Productivity Hub",
-      "description": "A curated suite of web-based tools designed to simplify your daily workflows. Fast, private, and always accessible.",
-      "cta": "Explore Tools"
-    },
-    "toolsSection": {
-      "title": "Available Tools",
-      "description": "Pick a tool to get started"
-    },
-    "features": {
-      "gpxEditor": {
-        "title": "GPX / FIT Editor",
-        "description": "Edit, visualize, and convert GPS track files including GPX and FIT formats"
-      }
-    }
-  },
-  "gpxEditor": {
-    "title": "GPX / FIT Editor",
-    "description": "Upload and edit your GPS track files",
-    "upload": "Upload File",
-    "supportedFormats": "Supported formats: GPX, FIT",
-    "dropzone": "Drop your file here or click to browse",
-    "toolbar": {
-      "import": "Import",
-      "export": "Export",
-      "undo": "Undo",
-      "redo": "Redo"
-    },
-    "tools": {
-      "select": "Select",
-      "selectDesc": "Drag on chart to select a time range",
-      "trim": "Trim",
-      "trimDesc": "Delete selected data points",
-      "split": "Split",
-      "splitDesc": "Cut segment at selection point",
-      "merge": "Merge",
-      "mergeDesc": "Combine selected files into one"
-    },
-    "toolHint": {
-      "select": "Drag on chart to select a range",
-      "selectReady": "Selection active — view details in Properties",
-      "trim": "Drag on chart to select, then click ✂ again to delete",
-      "trimReady": "Click ✂ or press Delete to remove selected data",
-      "split": "Drag on chart to select, then click ⊞ again to split",
-      "splitReady": "Click ⊞ to split the segment at selection start",
-      "merge": "Import multiple files, then merge from file list"
-    },
-    "fileList": {
-      "title": "Files",
-      "empty": "No files loaded. Import a GPX or FIT file to begin."
-    },
-    "map": {
-      "colorNone": "Solid Color",
-      "colorHR": "Heart Rate",
-      "colorSpeed": "Speed",
-      "colorElevation": "Elevation",
-      "colorPower": "Power",
-      "colorCadence": "Cadence"
-    },
-    "panels": {
-      "map": {
-        "placeholder": "Map will display route when a file is loaded"
-      },
-      "chart": {
-        "placeholder": "Sensor data chart will appear here"
-      },
-      "timeline": {
-        "title": "Timeline",
-        "placeholder": "Timeline will display track segments",
-        "closeGap": "Close gap (shift timestamps)"
-      },
-      "properties": {
-        "title": "Properties",
-        "placeholder": "Select a point or segment to view details"
-      }
-    },
-    "chart": {
-      "smoothing": "Smooth",
-      "series": {
-        "elevation": "Elevation",
-        "heartRate": "Heart Rate",
-        "power": "Power",
-        "cadence": "Cadence",
-        "speed": "Speed",
-        "temperature": "Temperature"
-      }
-    },
-    "properties": {
-      "fileInfo": "File Info",
-      "name": "Name",
-      "sport": "Sport",
-      "format": "Format",
-      "points": "Points",
-      "tracks": "Tracks",
-      "stats": "Statistics",
-      "duration": "Duration",
-      "distance": "Distance",
-      "elevation": "Elevation",
-      "heartRate": "Heart Rate",
-      "power": "Power",
-      "selection": "Selection",
-      "selectedPoints": "Points",
-      "elevChange": "Elev. Change",
-      "settings": "Settings",
-      "metric": "Metric",
-      "imperial": "Imperial"
-    }
-  },
-  "commands": {
-    "openCommandPalette": "Command Palette",
-    "toggleSidebar": "Toggle Sidebar",
-    "toggleTheme": "Toggle Theme",
-    "groups": {
-      "navigation": "Navigation",
-      "app": "Application"
-    }
-  },
-  "commandPalette": {
-    "placeholder": "Type a command or search...",
-    "noResults": "No results found."
-  },
   "common": {
     "loading": "Loading...",
     "error": "Something went wrong",
@@ -157,5 +33,18 @@
     "title": "Page Not Found",
     "description": "The page you're looking for doesn't exist or has been moved.",
     "goHome": "Go Home"
+  },
+  "commands": {
+    "openCommandPalette": "Command Palette",
+    "toggleSidebar": "Toggle Sidebar",
+    "toggleTheme": "Toggle Theme",
+    "groups": {
+      "navigation": "Navigation",
+      "app": "Application"
+    }
+  },
+  "commandPalette": {
+    "placeholder": "Type a command or search...",
+    "noResults": "No results found."
   }
 }
