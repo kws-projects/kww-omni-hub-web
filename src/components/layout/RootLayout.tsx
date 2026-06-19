@@ -5,6 +5,7 @@ import { SuspenseWithProgress } from '@/components/ui/SuspenseWithProgress'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { navigation } from '@/config/navigation'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { usePageTracking } from '@/hooks/usePageTracking'
 import { formatShortcut } from '@/lib/hotkeys'
 import { cn } from '@/lib/utils'
@@ -25,9 +26,27 @@ function RootLayoutInner() {
   const { t } = useTranslation()
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { sidebarCollapsed, setSidebarCollapsed, setCommandPaletteOpen } =
-    useHotkeys()
+  const {
+    sidebarCollapsed,
+    setSidebarCollapsed,
+    setCommandPaletteOpen,
+    registerHandler,
+  } = useHotkeys()
   usePageTracking()
+
+  // Collapse is a desktop-only feature; below lg the drawer is always expanded
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const effectiveCollapsed = isDesktop && sidebarCollapsed
+
+  // The toggle-sidebar shortcut collapses the rail on desktop, but on mobile
+  // there is no rail — it must open/close the off-canvas drawer instead.
+  registerHandler('toggleSidebar', () => {
+    if (isDesktop) {
+      setSidebarCollapsed(!sidebarCollapsed)
+    } else {
+      setMobileOpen(prev => !prev)
+    }
+  })
 
   return (
     <div className="flex h-screen">
@@ -41,18 +60,18 @@ function RootLayoutInner() {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex flex-col overflow-hidden border-r border-sidebar-border bg-sidebar-background transition-[width] duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen',
-          sidebarCollapsed ? 'w-16' : 'w-64',
+          'fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col overflow-hidden border-r border-sidebar-border bg-sidebar-background transition-[width,translate] duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen',
+          effectiveCollapsed ? 'w-16' : 'w-64',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
         <div
           className={cn(
             'flex h-14 items-center border-b border-sidebar-border',
-            sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+            effectiveCollapsed ? 'justify-center px-2' : 'justify-between px-4'
           )}
         >
-          {!sidebarCollapsed && (
+          {!effectiveCollapsed && (
             <Link
               to="/"
               className="text-lg font-semibold text-sidebar-foreground truncate"
@@ -64,7 +83,7 @@ function RootLayoutInner() {
             onClick={() => setMobileOpen(false)}
             className={cn(
               'inline-flex size-8 items-center justify-center rounded-md text-sidebar-muted-foreground hover:text-sidebar-foreground lg:hidden',
-              sidebarCollapsed && 'hidden'
+              effectiveCollapsed && 'hidden'
             )}
             aria-label={t('common.close')}
           >
@@ -90,7 +109,7 @@ function RootLayoutInner() {
         </div>
 
         <div className="px-2 pt-3 pb-1">
-          {sidebarCollapsed ? (
+          {effectiveCollapsed ? (
             <Tooltip
               label={t('commandPalette.placeholder')}
               shortcut={['meta', 'k']}
@@ -142,14 +161,14 @@ function RootLayoutInner() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     'flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    sidebarCollapsed && 'justify-center px-2',
+                    effectiveCollapsed && 'justify-center px-2',
                     isActive
                       ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                       : 'text-sidebar-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                   )}
                 >
                   <item.icon className="size-4 shrink-0" />
-                  {!sidebarCollapsed && t(item.key)}
+                  {!effectiveCollapsed && t(item.key)}
                 </Link>
               </Tooltip>
             )
@@ -159,10 +178,10 @@ function RootLayoutInner() {
         <div
           className={cn(
             'overflow-hidden border-t border-sidebar-border px-2 py-4',
-            sidebarCollapsed && 'flex flex-col items-center gap-2'
+            effectiveCollapsed && 'flex flex-col items-center gap-2'
           )}
         >
-          {sidebarCollapsed ? (
+          {effectiveCollapsed ? (
             <ThemeToggle />
           ) : (
             <div className="flex items-center gap-2 whitespace-nowrap">
@@ -173,7 +192,7 @@ function RootLayoutInner() {
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col min-h-0">
+      <div className="flex flex-1 flex-col min-h-0 min-w-0">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:hidden">
           <button
             onClick={() => setMobileOpen(true)}
@@ -191,7 +210,7 @@ function RootLayoutInner() {
           </button>
         </header>
 
-        <main className="flex-1 min-h-0">
+        <main className="flex-1 min-h-0 min-w-0">
           <SuspenseWithProgress>
             <Outlet />
           </SuspenseWithProgress>

@@ -1,7 +1,7 @@
 export interface TrackPoint {
   timestamp: number
-  lat: number
-  lon: number
+  lat?: number
+  lon?: number
   ele?: number
   heartRate?: number
   power?: number
@@ -38,4 +38,19 @@ export interface Activity {
   sourceFormat: 'gpx' | 'fit'
   metadata: ActivityMetadata
   tracks: Track[]
+}
+
+export function pointHasLocation(p: TrackPoint): boolean {
+  return (
+    p.lat !== undefined &&
+    p.lon !== undefined &&
+    isFinite(p.lat) &&
+    isFinite(p.lon)
+  )
+}
+
+export function activityHasLocation(activity: Activity): boolean {
+  return activity.tracks.some(t =>
+    t.segments.some(s => s.points.some(pointHasLocation))
+  )
 }

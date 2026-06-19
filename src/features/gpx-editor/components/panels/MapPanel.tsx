@@ -1,12 +1,13 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
 
-import { MapPin } from 'lucide-react'
+import { MapPin, MapPinOff } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MapGL from 'react-map-gl/maplibre'
 import type { MapRef } from 'react-map-gl/maplibre'
 
 import { useEditorStore } from '../../hooks/useEditorStore'
+import { activityHasLocation } from '../../types/activity'
 import type { Activity } from '../../types/activity'
 import { HoverMarker } from '../map/HoverMarker'
 import { MapControls } from '../map/MapControls'
@@ -51,6 +52,11 @@ export function MapPanel() {
     setMapLoaded(true)
   }, [])
 
+  const hasAnyLocation = useMemo(
+    () => allActivities.some(activityHasLocation),
+    [allActivities]
+  )
+
   if (allActivities.length === 0) {
     return (
       <div className="flex h-full items-center justify-center bg-muted/30">
@@ -58,6 +64,22 @@ export function MapPanel() {
           <MapPin className="mx-auto mb-2 size-8 text-muted-foreground/40" />
           <p className="text-sm text-muted-foreground">
             {t('gpxEditor.panels.map.placeholder')}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!hasAnyLocation) {
+    return (
+      <div className="flex h-full items-center justify-center bg-muted/30">
+        <div className="text-center">
+          <MapPinOff className="mx-auto mb-2 size-8 text-muted-foreground/40" />
+          <p className="text-sm font-medium text-muted-foreground">
+            {t('gpxEditor.panels.map.noLocation')}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground/70">
+            {t('gpxEditor.panels.map.noLocationDesc')}
           </p>
         </div>
       </div>
@@ -110,6 +132,7 @@ function getActivityBounds(
   for (const track of activity.tracks) {
     for (const segment of track.segments) {
       for (const point of segment.points) {
+        if (point.lon === undefined || point.lat === undefined) continue
         if (point.lon < minLon) minLon = point.lon
         if (point.lon > maxLon) maxLon = point.lon
         if (point.lat < minLat) minLat = point.lat

@@ -2,6 +2,7 @@ import type { Feature, FeatureCollection } from 'geojson'
 import { useMemo } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 
+import { pointHasLocation } from '../../types/activity'
 import type { Activity } from '../../types/activity'
 import type { Selection } from '../../types/editor'
 
@@ -23,8 +24,7 @@ export function SelectionHighlight({
       p =>
         p.timestamp >= selection.range.start &&
         p.timestamp <= selection.range.end &&
-        isFinite(p.lat) &&
-        isFinite(p.lon) &&
+        pointHasLocation(p) &&
         p.lat !== 0 &&
         p.lon !== 0
     )
@@ -36,7 +36,7 @@ export function SelectionHighlight({
       properties: {},
       geometry: {
         type: 'LineString',
-        coordinates: selectedPoints.map(p => [p.lon, p.lat, p.ele ?? 0]),
+        coordinates: selectedPoints.map(p => [p.lon!, p.lat!, p.ele ?? 0]),
       },
     }
 

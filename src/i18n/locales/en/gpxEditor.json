@@ -44,7 +44,9 @@
     },
     "panels": {
       "map": {
-        "placeholder": "Map will display route when a file is loaded"
+        "placeholder": "Map will display route when a file is loaded",
+        "noLocation": "No location data",
+        "noLocationDesc": "This activity does not contain GPS coordinates (indoor workout)"
       },
       "chart": {
         "placeholder": "Sensor data chart will appear here"

@@ -142,8 +142,6 @@ function recordsToPoints(
     const lat = semicirclesToDegrees(record.positionLat)
     const lon = semicirclesToDegrees(record.positionLong)
 
-    if (lat === undefined || lon === undefined) continue
-
     const point: TrackPoint = {
       timestamp: toTimestamp(record.timestamp),
       lat,

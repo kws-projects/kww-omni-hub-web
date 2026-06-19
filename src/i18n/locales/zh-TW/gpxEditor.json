@@ -44,7 +44,9 @@
     },
     "panels": {
       "map": {
-        "placeholder": "載入檔案後將在此顯示路線地圖"
+        "placeholder": "載入檔案後將在此顯示路線地圖",
+        "noLocation": "無位置資料",
+        "noLocationDesc": "此活動不包含 GPS 座標（室內運動）"
       },
       "chart": {
         "placeholder": "感測器數據圖表將顯示在此"

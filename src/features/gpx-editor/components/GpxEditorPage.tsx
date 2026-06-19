@@ -1,7 +1,7 @@
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { cn } from '@/lib/utils'
 import { Upload } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Group, Panel } from 'react-resizable-panels'
 
@@ -26,7 +26,6 @@ const TOOL_KEY_MAP: Record<string, EditorTool> = {
 
 export default function GpxEditorPage() {
   useDocumentTitle('gpxEditor.title')
-  const { t } = useTranslation()
 
   const {
     files,
@@ -46,7 +45,6 @@ export default function GpxEditorPage() {
 
   const { parseFiles } = useFileParser()
   const { exportActive } = useFileExporter()
-  const [isDragOver, setIsDragOver] = useState(false)
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -109,23 +107,10 @@ export default function GpxEditorPage() {
     exportActive('gpx')
   }, [exportActive])
 
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setIsDragOver(true)
-  }, [])
-
-  const handleDragLeave = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setIsDragOver(false)
-  }, [])
-
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault()
       e.stopPropagation()
-      setIsDragOver(false)
 
       const droppedFiles = Array.from(e.dataTransfer.files).filter(f => {
         const ext = f.name.toLowerCase().split('.').pop()
@@ -143,25 +128,10 @@ export default function GpxEditorPage() {
 
   return (
     <div
-      className="relative flex h-[calc(100vh-3.5rem)] flex-col lg:h-screen"
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
+      className="relative flex h-full flex-col"
+      onDragOver={e => e.preventDefault()}
       onDrop={handleDrop}
     >
-      {isDragOver && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
-          <div className="flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-primary bg-primary/5 p-12">
-            <Upload className="size-10 text-primary" />
-            <p className="text-lg font-medium text-primary">
-              {t('gpxEditor.dropzone')}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {t('gpxEditor.supportedFormats')}
-            </p>
-          </div>
-        </div>
-      )}
-
       <EditorToolbar
         activeTool={activeTool}
         onToolChange={setActiveTool}
