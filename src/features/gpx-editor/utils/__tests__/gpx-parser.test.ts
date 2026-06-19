@@ -166,13 +166,18 @@ describe('parseGpx', () => {
     expect(() => parseGpx(xml, 'bad.gpx')).toThrow('No <gpx> root element')
   })
 
-  it('skips track points without valid lat/lon', () => {
+  it('keeps track points without valid lat/lon (indoor workout support)', () => {
     const gpx = `<?xml version="1.0"?><gpx><trk><trkseg>
       <trkpt lat="" lon="121"><time>2024-01-01T00:00:00Z</time></trkpt>
       <trkpt lat="25" lon="121"><time>2024-01-01T00:00:01Z</time></trkpt>
     </trkseg></trk></gpx>`
 
     const activity = parseGpx(gpx, 'test.gpx')
-    expect(activity.tracks[0].segments[0].points).toHaveLength(1)
+    const points = activity.tracks[0].segments[0].points
+    expect(points).toHaveLength(2)
+    // Missing coordinate becomes undefined rather than dropping the point
+    expect(points[0].lat).toBeUndefined()
+    expect(points[0].lon).toBe(121)
+    expect(points[1].lat).toBe(25)
   })
 })

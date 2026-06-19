@@ -120,7 +120,13 @@ export function SensorChart({
       if (e.activeLabel) {
         const ts = Number(e.activeLabel)
         const point = pointsByTimestamp.get(ts)
-        if (point && isFinite(point.lat) && isFinite(point.lon)) {
+        if (
+          point &&
+          point.lat !== undefined &&
+          point.lon !== undefined &&
+          isFinite(point.lat) &&
+          isFinite(point.lon)
+        ) {
           onHover?.({ lat: point.lat, lon: point.lon, timestamp: ts })
         }
       }

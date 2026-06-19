@@ -1,0 +1,12 @@
+---
+description: Question the problem before implementing a fix
+alwaysApply: true
+---
+
+# Problem-Solving Approach
+
+Before implementing a fix, evaluate whether the underlying flow or feature makes sense in the first place.
+
+- If a bug stems from a design that is unnecessary or overly complex, propose **removing or simplifying** the feature rather than patching around it.
+- When the fix would add significant complexity to preserve questionable UX, confirm with the user first and suggest the simpler alternative.
+- Present your reasoning and a recommended approach so the user can decide.

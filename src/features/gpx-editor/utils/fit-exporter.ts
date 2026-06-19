@@ -34,8 +34,11 @@ export function activityToFit(activity: Activity): Uint8Array {
       const record: Record<string, unknown> = {
         mesgNum: 'record',
         timestamp: point.timestamp ? new Date(point.timestamp) : new Date(),
-        positionLat: degreesToSemicircles(point.lat),
-        positionLong: degreesToSemicircles(point.lon),
+      }
+
+      if (point.lat !== undefined && point.lon !== undefined) {
+        record.positionLat = degreesToSemicircles(point.lat)
+        record.positionLong = degreesToSemicircles(point.lon)
       }
 
       if (point.ele !== undefined) record.altitude = point.ele

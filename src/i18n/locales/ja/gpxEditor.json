@@ -44,7 +44,9 @@
     },
     "panels": {
       "map": {
-        "placeholder": "ファイルを読み込むとルートが表示されます"
+        "placeholder": "ファイルを読み込むとルートが表示されます",
+        "noLocation": "位置情報なし",
+        "noLocationDesc": "このアクティビティにはGPS座標が含まれていません（室内ワークアウト）"
       },
       "chart": {
         "placeholder": "センサーデータのグラフがここに表示されます"

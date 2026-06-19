@@ -2,6 +2,7 @@ import type { FeatureCollection } from 'geojson'
 import { useMemo } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 
+import { pointHasLocation } from '../../types/activity'
 import type { Activity } from '../../types/activity'
 
 interface RouteEndpointsProps {
@@ -15,7 +16,7 @@ export function RouteEndpoints({ activity }: RouteEndpointsProps) {
     )
 
     const validPoints = allPoints.filter(
-      p => isFinite(p.lat) && isFinite(p.lon) && p.lat !== 0 && p.lon !== 0
+      p => pointHasLocation(p) && p.lat !== 0 && p.lon !== 0
     )
 
     if (validPoints.length < 2) return null
@@ -29,12 +30,12 @@ export function RouteEndpoints({ activity }: RouteEndpointsProps) {
         {
           type: 'Feature',
           properties: { type: 'start' },
-          geometry: { type: 'Point', coordinates: [start.lon, start.lat] },
+          geometry: { type: 'Point', coordinates: [start.lon!, start.lat!] },
         },
         {
           type: 'Feature',
           properties: { type: 'end' },
-          geometry: { type: 'Point', coordinates: [end.lon, end.lat] },
+          geometry: { type: 'Point', coordinates: [end.lon!, end.lat!] },
         },
       ],
     }

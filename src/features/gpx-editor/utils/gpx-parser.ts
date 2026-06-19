@@ -67,14 +67,13 @@ function parseTrackPoints(segEl: Element): TrackPoint[] {
   const points: TrackPoint[] = []
 
   trkptEls.forEach(ptEl => {
-    const lat = parseFloat(ptEl.getAttribute('lat') ?? '')
-    const lon = parseFloat(ptEl.getAttribute('lon') ?? '')
-    if (isNaN(lat) || isNaN(lon)) return
+    const rawLat = parseFloat(ptEl.getAttribute('lat') ?? '')
+    const rawLon = parseFloat(ptEl.getAttribute('lon') ?? '')
 
     const point: TrackPoint = {
       timestamp: 0,
-      lat,
-      lon,
+      lat: isNaN(rawLat) ? undefined : rawLat,
+      lon: isNaN(rawLon) ? undefined : rawLon,
     }
 
     const eleEl = ptEl.querySelector('ele')
@@ -134,17 +133,25 @@ function enrichWithDistanceAndSpeed(tracks: Track[]): void {
       for (let i = 0; i < segment.points.length; i++) {
         const point = segment.points[i]
         if (i === 0) {
-          point.distance = 0
-          point.speed = 0
+          point.distance = point.distance ?? 0
+          point.speed = point.speed ?? 0
           continue
         }
         const prev = segment.points[i - 1]
-        const d = haversine(prev.lat, prev.lon, point.lat, point.lon)
-        cumulativeDistance += d
-        point.distance = cumulativeDistance
 
-        const dt = (point.timestamp - prev.timestamp) / 1000
-        point.speed = dt > 0 ? d / dt : 0
+        const hasCoords =
+          point.lat !== undefined &&
+          point.lon !== undefined &&
+          prev.lat !== undefined &&
+          prev.lon !== undefined
+        if (hasCoords) {
+          const d = haversine(prev.lat!, prev.lon!, point.lat!, point.lon!)
+          cumulativeDistance += d
+          point.distance = cumulativeDistance
+
+          const dt = (point.timestamp - prev.timestamp) / 1000
+          point.speed = dt > 0 ? d / dt : 0
+        }
       }
     }
   }

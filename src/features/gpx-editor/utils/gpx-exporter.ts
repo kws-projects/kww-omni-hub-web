@@ -20,7 +20,9 @@ export function activityToGpx(activity: Activity): string {
       lines.push('    <trkseg>')
 
       for (const point of segment.points) {
-        lines.push(`      <trkpt lat="${point.lat}" lon="${point.lon}">`)
+        lines.push(
+          `      <trkpt lat="${point.lat ?? 0}" lon="${point.lon ?? 0}">`
+        )
 
         if (point.ele !== undefined) {
           lines.push(`        <ele>${point.ele.toFixed(1)}</ele>`)

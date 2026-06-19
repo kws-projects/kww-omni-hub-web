@@ -2,6 +2,7 @@ import type { Feature, FeatureCollection } from 'geojson'
 import { useMemo } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 
+import { pointHasLocation } from '../../types/activity'
 import type { Activity, TrackPoint } from '../../types/activity'
 import type { RouteColorMetric } from './MapControls'
 
@@ -126,7 +127,8 @@ function activityToGeoJSON(activity: Activity): FeatureCollection {
 
   for (const track of activity.tracks) {
     for (const segment of track.segments) {
-      if (segment.points.length < 2) continue
+      const validPoints = segment.points.filter(pointHasLocation)
+      if (validPoints.length < 2) continue
 
       features.push({
         type: 'Feature',
@@ -136,7 +138,7 @@ function activityToGeoJSON(activity: Activity): FeatureCollection {
         },
         geometry: {
           type: 'LineString',
-          coordinates: segment.points.map(p => [p.lon, p.lat, p.ele ?? 0]),
+          coordinates: validPoints.map(p => [p.lon!, p.lat!, p.ele ?? 0]),
         },
       })
     }
@@ -150,14 +152,14 @@ function activityToGeoJSON(activity: Activity): FeatureCollection {
 
 function activityToSingleLineGeoJSON(points: TrackPoint[]): Feature {
   const validPoints = points.filter(
-    p => isFinite(p.lat) && isFinite(p.lon) && p.lat !== 0 && p.lon !== 0
+    p => pointHasLocation(p) && p.lat !== 0 && p.lon !== 0
   )
   return {
     type: 'Feature',
     properties: {},
     geometry: {
       type: 'LineString',
-      coordinates: validPoints.map(p => [p.lon, p.lat, p.ele ?? 0]),
+      coordinates: validPoints.map(p => [p.lon!, p.lat!, p.ele ?? 0]),
     },
   }
 }
@@ -226,8 +228,17 @@ function computeCumulativeDistances(points: TrackPoint[]): number[] {
   for (let i = 1; i < points.length; i++) {
     const prev = points[i - 1]
     const curr = points[i]
-    const d = haversine(prev.lat, prev.lon, curr.lat, curr.lon)
-    distances.push(distances[i - 1] + d)
+    if (
+      prev.lat !== undefined &&
+      prev.lon !== undefined &&
+      curr.lat !== undefined &&
+      curr.lon !== undefined
+    ) {
+      const d = haversine(prev.lat, prev.lon, curr.lat, curr.lon)
+      distances.push(distances[i - 1] + d)
+    } else {
+      distances.push(distances[i - 1])
+    }
   }
   return distances
 }
